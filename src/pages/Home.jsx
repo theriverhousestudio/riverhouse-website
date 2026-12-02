@@ -6,6 +6,7 @@ import { BOOKING_URL, FIRST_CLASS_DEAL_URL } from '../lib/booking'
 
 const instructors = [
   { name: 'Kimmy', role: 'Pilates Instructor', bio: 'Leads Pilates Root and Pilates Rise, building strength from the ground up.' },
+  { name: 'Natalie', role: 'STOTT-Trained Pilates Instructor', bio: 'Teaches Pilates Rise on Thursdays, with a focus on precise, controlled movement.' },
   { name: 'Shadeyah', role: 'Restorative Yoga Instructor', bio: 'Guides our Restorative Yoga sessions, creating space to slow down and reset.' },
   { name: 'Salima', role: 'Hatha Yoga Instructor', bio: 'Teaches Hatha Yoga, focused on steady, grounding practice.' },
 ]
@@ -175,7 +176,7 @@ export default function Home() {
             initial="hidden"
             whileInView="show"
             viewport={{ once: true }}
-            className="grid md:grid-cols-3 gap-8"
+            className="grid sm:grid-cols-2 lg:grid-cols-4 gap-8"
           >
             {instructors.map((inst) => (
               <motion.div
