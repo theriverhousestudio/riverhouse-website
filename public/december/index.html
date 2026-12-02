@@ -289,12 +289,13 @@ window.__rhErr=[];window.addEventListener('error',function(e){try{window.__rhErr
 
 <section class="band" id="letter">
   <div class="wrap letter">
-    <figure class="photo" style="margin:0"><img src="kimmy.jpg" alt="Kimmy adjusting a member during a River House class"><figcaption>"December isn't about doing more. It's about not letting go of yourself."</figcaption></figure>
+    <figure class="photo" style="margin:0"><img src="kimmy.jpg" alt="Kimmy adjusting a member during a River House class"><figcaption>"December isn't about doing more. It's about feeling like yourself."</figcaption></figure>
     <div>
       <p>Hi lovely,</p>
-      <p>This is my first December with you all, and I wanted to make sure the break doesn't feel like the lights just went off. Some days you'll want a proper workout. Some days you'll just want to get outside with your coffee or matcha and walk. Some days a stretch on the living room floor is plenty. All of that counts.</p>
-      <p>Today, as I write this, I'm walking in the rain. I worked out twice yesterday, so today isn't a training day, but I still want to move. A walk, some work, maybe a stretch later to wake my body up. That's the energy of this guide: <b>keep moving, just softer</b>.</p>
-      <p>Follow the plan, swap days around, and tick things off as you go. Your ticks are saved on your own phone.</p>
+      <p>December can be a lot. Busy diaries, late nights, plenty of food, not much sleep. And when the studio closes, it's easy to feel like you've lost your rhythm. You haven't, and you're not doing this on your own.</p>
+      <p>Some days you'll want a proper workout. Some days you'll just want to get outside with your coffee or matcha and walk. Some days a stretch on the living room floor is plenty, and some days rest is the plan. All of it counts, and none of it is a test.</p>
+      <p>This guide is here to help you keep feeling like yourself: <b>keep moving, just softer</b>. Dip in as much or as little as you like. Swap days around, skip what doesn't suit you, and come back whenever you're ready.</p>
+      <p>I'll be doing the same, right alongside you. See you in January.</p>
       <p class="sign">Kimmy x</p>
     </div>
   </div>
@@ -454,7 +455,7 @@ const WEEKS = [
     ['Wed','9 Dec','stretch','A quieter day. Stretch it out whenever suits you.'+L('stretch')],
     ['Thu','10 Dec','move','Thursday evening Pilates: strength and stretch in one.'+L('core')],
     ['Fri','11 Dec','walk','Walk to or from something you were going to do anyway.'],
-    ['Sat','12 Dec','rest','Full rest. You earned it.'],
+    ['Sat','12 Dec','rest','Full rest. Rest is part of it.'],
     ['Sun','13 Dec','move','Sunday morning Pilates, with your first coffee or matcha.'+L('morning')]]},
   {n:'Week 2 · Steady',dates:'Mon 14 – Sun 20 Dec',intro:'Christmas parties are starting. Keep your Pilates evenings and Sunday morning, walk off the rest.',days:[
     ['Mon','14 Dec','walk','Fresh air before the week runs away.'],
@@ -543,7 +544,7 @@ function dayFor(d, a){
   if (dow===5 && lvl==='lot') return ['rest','Rest day. Recovery is part of pushing yourself.'];
   if (dow===5) return walk(`A ${brisk?'brisk ':''}walk to or from something you were going to do anyway.`+extra);
   if (dow===2 || dow===4) return dow===2 ? walk('A walk at lunchtime or after work. Ring someone and catch up.') : ['stretch','A gentle stretch to keep you loose.'+L('stretch')];
-  if (dow===6) return a.help==='walk' ? walk('Weekend walk somewhere you love: the river, the park, the high street.') : ['rest','Full rest. You earned it.'];
+  if (dow===6) return a.help==='walk' ? walk('Weekend walk somewhere you love: the river, the park, the high street.') : ['rest','Full rest. Rest is part of it.'];
   return ['rest','Rest day.'];
 }
 function personal(a){
