@@ -415,13 +415,14 @@ const store = {get(k){try{return localStorage.getItem(k)}catch(e){return null}},
 const ss = {get(k){try{return sessionStorage.getItem(k)}catch(e){return null}},set(k,v){try{sessionStorage.setItem(k,v)}catch(e){}}};
 const lock = document.getElementById('lock');
 const unlock = () => {document.body.classList.remove('locked');lock.remove()};
-if (ss.get('rh-open') === '1' || store.get('rh-open') === '1') unlock();
-document.getElementById('lockform').addEventListener('submit', e => {
+const lockForm = document.getElementById('lockform');
+if (lockForm) lockForm.addEventListener('submit', e => {
   e.preventDefault();
   const v = document.getElementById('pw').value.trim().toLowerCase();
   if (v === PASSWORD) {ss.set('rh-open','1');store.set('rh-open','1');unlock()}
   else document.getElementById('err').textContent = "That's not quite it. Check your message from Kimmy.";
 });
+if (ss.get('rh-open') === '1' || store.get('rh-open') === '1') unlock();
 
 const YT = q => 'https://www.youtube.com/@MoveWithNicole/search?query=' + encodeURIComponent(q);
 const href = v => v.url || YT(v.q);
