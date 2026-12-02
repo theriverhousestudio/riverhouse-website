@@ -164,7 +164,21 @@ nav.scroll a:hover{color:var(--ink);background:var(--card)}
 .offer p{font-size:16.5px;margin:0}
 .offer.feat{background:var(--wine2);border-color:var(--wine2)}
 
-.ci{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:12px;margin-top:22px}
+.ci{display:grid;gap:8px;margin-top:22px}
+.jw{background:rgba(26,17,13,.6);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid var(--line);border-radius:8px}
+.jw[open]{border-color:var(--rose)}
+.jw summary{list-style:none;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px 18px;cursor:pointer;min-height:60px}
+.jw summary::-webkit-details-marker{display:none}
+.jw summary b{display:block;font-family:var(--display);font-weight:400;font-size:22px;line-height:1.15}
+.jw summary small{display:block;color:var(--soft);font-size:15px}
+.jw summary::after{content:"";width:10px;height:10px;border-right:1.5px solid var(--ink);border-bottom:1.5px solid var(--ink);transform:rotate(45deg);margin:0 4px 4px 0;flex:none;transition:transform .2s}
+.jw[open] summary::after{transform:rotate(-135deg);margin:4px 4px 0 0}
+.st{margin-left:auto;font-size:14.5px;border:1px solid var(--line);border-radius:999px;padding:3px 10px;white-space:nowrap;color:var(--soft)}
+.st.ok{background:var(--rose);border-color:var(--rose);color:var(--brown)}
+.jf{display:flex;flex-direction:column;gap:8px;padding:0 18px 18px}
+.jf label,.jf .flab{font-size:16px;color:var(--soft);margin-top:6px}
+.jf textarea,.jf input{width:100%;font:inherit;font-size:16px;color:var(--ink);background:rgba(26,17,13,.6);border:1px solid var(--line);border-radius:6px;padding:12px 14px;min-height:48px}
+
 .offer label,.flab{font-size:16px;color:var(--soft);margin-top:6px}
 .offer textarea,.offer input,.offer select{width:100%;font:inherit;font-size:16px;color:var(--ink);background:rgba(26,17,13,.6);border:1px solid var(--line);border-radius:6px;padding:12px 14px;min-height:48px}
 .offer textarea{resize:vertical}
@@ -183,7 +197,7 @@ nav.scroll a:hover{color:var(--ink);background:var(--card)}
 .mrow{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 .mrow div{display:flex;flex-direction:column;gap:6px}
 .offer:focus-within{border-color:var(--rose)}
-@media(max-width:700px){.ci,.mrow{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:700px){.mrow{grid-template-columns:minmax(0,1fr)}}
 .contact{margin-top:22px;font-size:16.5px}
 
 .jan{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,5vw,64px);align-items:center}
@@ -337,29 +351,9 @@ footer img{width:64px;height:64px;display:block;margin:0 auto 12px}
   <div class="film"><img src="bridge.jpg" alt=""></div>
   <div class="wrap over" style="width:100%">
     <h2>Sunday check-in</h2>
-    <p>Every Sunday, take five minutes to look back on your week. What you did, how you felt, what you're proud of. It's for you, not me: a little bank of your December to look back on in 2027.</p>
-    <div class="ci">
-      <form class="offer jr" id="jform" autocomplete="off">
-        <div class="jhead"><h3>This week</h3><select id="jweek" aria-label="Which week"></select></div>
-        <label for="jdid">What did you do this week?</label>
-        <textarea id="jdid" rows="3" placeholder="Two Pilates sessions, a long walk on Saturday..."></textarea>
-        <span class="flab">How did you feel?</span>
-        <div class="feels" id="jfeel" role="radiogroup">
-          <button type="button" data-f="Strong">Strong</button><button type="button" data-f="Steady">Steady</button><button type="button" data-f="Tired">Tired</button><button type="button" data-f="Low">Low</button><button type="button" data-f="Proud">Proud</button>
-        </div>
-        <label for="jwin">One thing you're proud of</label>
-        <input id="jwin" type="text" placeholder="I went for a walk even though it was raining">
-        <label for="jnote">A note for 2027 you</label>
-        <textarea id="jnote" rows="2" placeholder="Remember how good you felt after..."></textarea>
-        <div class="jact"><button class="btn" type="submit">Save my check-in</button><span id="jsaved" class="muted small" role="status"></span></div>
-        <p class="muted small" style="margin:0">Saved privately on this phone. Only you can see it.</p>
-      </form>
-      <div class="offer bank">
-        <h3>Your December bank</h3>
-        <div id="jbank"><p class="muted">Your Sunday check-ins will appear here.</p></div>
-        <button class="btn ghost" type="button" id="jcopy" hidden>Copy all to my notes</button>
-      </div>
-    </div>
+    <p>Every Sunday, take five minutes to look back on your week. Open the week, note what you did, how you felt and what you're proud of. It's for you, not me: a little bank of your December to look back on in 2027.</p>
+    <div class="ci" id="jlist"></div>
+    <div class="jact" style="margin-top:12px"><button class="btn ghost" type="button" id="jcopy" hidden>Copy all to my notes</button><span class="muted small">Saved privately on this phone. Only you can see it.</span></div>
 
     <form class="offer msg" id="mform" autocomplete="on">
       <h3>Need me?</h3>
@@ -605,35 +599,39 @@ if('IntersectionObserver' in window){const dockObs=new IntersectionObserver(es=>
 render();
 
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const WK = WEEKS.map(w => w.n);
-const sel = document.getElementById('jweek');
-sel.innerHTML = WK.map((w,i) => `<option value="${i}">${esc(w)}</option>`).join('');
-sel.value = String(typeof cur === 'number' ? cur : 0);
+const FEELS = ['Strong','Steady','Tired','Low','Proud'];
 let J = {}; try { J = JSON.parse(store.get('rh-journal') || '{}') || {} } catch(e) { J = {} }
-let feel = '';
-const feelBox = document.getElementById('jfeel');
-const setFeel = f => { feel = f; feelBox.querySelectorAll('button').forEach(b => b.setAttribute('aria-checked', String(b.dataset.f === f))) };
-const load = () => { const e = J[sel.value] || {}; document.getElementById('jdid').value = e.did || ''; document.getElementById('jwin').value = e.win || ''; document.getElementById('jnote').value = e.note || ''; setFeel(e.feel || ''); document.getElementById('jsaved').textContent = J[sel.value] ? 'Saved' : '' };
-const bank = () => {
-  const keys = Object.keys(J).sort((a,b) => a - b);
-  document.getElementById('jbank').innerHTML = keys.length ? keys.map(k => { const e = J[k]; return `<div class="entry"><b>${esc(WEEKS[k].n)}</b>${e.feel?`<span>Felt: ${esc(e.feel)}</span>`:''}${e.did?`<span>Did: ${esc(e.did)}</span>`:''}${e.win?`<span>Proud of: ${esc(e.win)}</span>`:''}${e.note?`<span>For 2027: ${esc(e.note)}</span>`:''}</div>` }).join('') : '<p class="muted">Your Sunday check-ins will appear here.</p>';
-  document.getElementById('jcopy').hidden = !keys.length;
-};
-feelBox.addEventListener('click', e => { const b = e.target.closest('button'); if (b) setFeel(feel === b.dataset.f ? '' : b.dataset.f) });
-sel.addEventListener('change', load);
-document.getElementById('jform').addEventListener('submit', e => {
-  e.preventDefault();
-  const entry = {did: document.getElementById('jdid').value.trim(), win: document.getElementById('jwin').value.trim(), note: document.getElementById('jnote').value.trim(), feel};
-  if (!entry.did && !entry.win && !entry.note && !entry.feel) { document.getElementById('jsaved').textContent = 'Add something first'; return }
-  J[sel.value] = entry; store.set('rh-journal', JSON.stringify(J)); bank();
-  document.getElementById('jsaved').textContent = 'Saved. See you next Sunday.';
+const jlist = document.getElementById('jlist');
+function jrender(open){
+  jlist.innerHTML = WEEKS.map((w,i) => { const e = J[i] || {}; const saved = !!J[i];
+    return `<details class="jw" data-i="${i}" ${String(open)===String(i)?'open':''}>
+      <summary><span><b>${esc(w.n)}</b><small>${esc(w.dates)}</small></span><span class="st ${saved?'ok':''}">${saved?'Saved':'Check in'}</span></summary>
+      <form class="jf" data-i="${i}">
+        <label for="jd${i}">What did you do this week?</label>
+        <textarea id="jd${i}" name="did" rows="3" placeholder="Two Pilates sessions, a long walk on Saturday...">${esc(e.did||'')}</textarea>
+        <span class="flab">How did you feel?</span>
+        <div class="feels">${FEELS.map(f=>`<button type="button" data-f="${f}" aria-checked="${e.feel===f}">${f}</button>`).join('')}</div>
+        <label for="jw${i}">One thing you're proud of</label>
+        <input id="jw${i}" name="win" type="text" value="${esc(e.win||'')}" placeholder="I went for a walk even though it was raining">
+        <div class="jact"><button class="btn" type="submit">Save</button><span class="muted small" role="status"></span></div>
+      </form></details>` }).join('');
+  document.getElementById('jcopy').hidden = !Object.keys(J).length;
+}
+jlist.addEventListener('click', e => { const b = e.target.closest('.feels button'); if (!b) return; const on = b.getAttribute('aria-checked') === 'true'; b.parentElement.querySelectorAll('button').forEach(x => x.setAttribute('aria-checked','false')); b.setAttribute('aria-checked', String(!on)) });
+jlist.addEventListener('submit', e => {
+  e.preventDefault(); const f = e.target, i = f.dataset.i;
+  const fb = f.querySelector('.feels [aria-checked="true"]');
+  const entry = {did: f.did.value.trim(), win: f.win.value.trim(), feel: fb ? fb.dataset.f : ''};
+  if (!entry.did && !entry.win && !entry.feel) { f.querySelector('[role=status]').textContent = 'Add something first'; return }
+  J[i] = entry; store.set('rh-journal', JSON.stringify(J)); jrender(i);
+  jlist.querySelector(`form[data-i="${i}"] [role=status]`).textContent = 'Saved. See you next Sunday.';
 });
 document.getElementById('jcopy').addEventListener('click', async () => {
-  const txt = 'My River House December\n\n' + Object.keys(J).sort((a,b)=>a-b).map(k => { const e = J[k]; return [WEEKS[k].n, e.feel && 'Felt: ' + e.feel, e.did && 'Did: ' + e.did, e.win && 'Proud of: ' + e.win, e.note && 'For 2027: ' + e.note].filter(Boolean).join('\n') }).join('\n\n');
+  const txt = 'My River House December\n\n' + Object.keys(J).sort((a,b)=>a-b).map(k => { const e = J[k]; return [WEEKS[k].n, e.feel && 'Felt: ' + e.feel, e.did && 'Did: ' + e.did, e.win && 'Proud of: ' + e.win].filter(Boolean).join('\n') }).join('\n\n');
   const b = document.getElementById('jcopy');
   try { await navigator.clipboard.writeText(txt); b.textContent = 'Copied. Paste it into your notes.' } catch(err) { b.textContent = 'Couldn’t copy on this phone' }
 });
-load(); bank();
+jrender(typeof cur === 'number' ? cur : 0);
 
 document.getElementById('mform').addEventListener('submit', e => {
   e.preventDefault();
