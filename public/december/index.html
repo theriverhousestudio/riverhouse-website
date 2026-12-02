@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="en-GB" data-theme="dark">
+<head>
+<meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Slow &amp; Calm December</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@300;400;500;600&family=Instrument+Serif&display=swap">
+<style>
+/* VOICE: cinematic, intimate, a members-only film still
+   IDEA: the studio after dark: warm wood, burgundy light, grain
+   PICTURE: full-bleed looping studio footage behind a big serif title; photo cut into the word "December."
+   COLOUR and TYPE: deep brown + burgundy, cream type; Advercase (Instrument Serif stand-in) + Work Sans
+   LAYOUT: lock screen, film hero, statement, letter, four days, plan, videos, nourish, check-in, January */
+:root{color-scheme:dark;
+  --bg:#1A110D;--bg2:#24170F;--wine:#3E1219;--wine2:#5C1A25;--card:rgba(239,228,214,.06);
+  --ink:#EFE4D6;--soft:#BCA997;--line:rgba(239,228,214,.15);--rose:#D9A0A0;--cream:#E8DED1;--brown:#2B1A12;
+  --brand:'Work Sans',system-ui,sans-serif;--display:'Advercase','Instrument Serif',Georgia,serif}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 var(--brand);overflow-x:clip}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;opacity:.16;z-index:60;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+a{color:inherit}
+h1,h2{font-family:var(--display);font-weight:400;line-height:1;text-wrap:balance;margin:0;letter-spacing:-.01em}
+h3{font-weight:500;font-size:19px;line-height:1.2;margin:0}
+h1{font-size:clamp(52px,10vw,120px)}
+h2{font-size:clamp(40px,6vw,68px);margin-bottom:.3em}
+p{margin:0 0 1em;max-width:62ch}
+.serif{font-family:var(--display)}
+.band{padding:clamp(48px,7vw,104px) max(5vw,18px);position:relative}
+.wrap{max-width:1120px;margin:0 auto;position:relative}
+.alt{background:var(--wine)}
+.muted{color:var(--soft)}
+.small{font-size:14px}
+button,input{font:inherit}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 24px;border-radius:999px;border:1px solid var(--cream);background:var(--cream);color:var(--brown);text-decoration:none;font-weight:500;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--cream)}
+.btn:focus-visible,input:focus-visible,.day:focus-visible,.tab:focus-visible{outline:2px solid var(--rose);outline-offset:3px}
+.film{position:absolute;inset:0;overflow:hidden;z-index:0}
+.film video,.film img{width:100%;height:100%;object-fit:cover;display:block}
+.film::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(26,17,13,.55) 0%,rgba(26,17,13,.25) 40%,rgba(26,17,13,.85) 100%)}
+.over{position:relative;z-index:1}
+.logo{color:var(--cream)}
+
+#lock{position:fixed;inset:0;z-index:40;display:grid;place-items:center;padding:24px;background:var(--bg)}
+#lock form{width:min(380px,100%);text-align:center;position:relative;z-index:1}
+#lock .logo{width:92px;height:92px;margin:0 auto 22px;display:block}
+#lock h1{font-size:46px;margin-bottom:10px}
+#lock input{width:100%;min-height:52px;border-radius:999px;border:1px solid var(--line);background:rgba(26,17,13,.6);color:var(--ink);padding:0 20px;font-size:16px;text-align:center;margin:20px 0 12px;backdrop-filter:blur(6px)}
+#err{min-height:22px;color:var(--rose);font-size:14px}
+body.locked main,body.locked footer{display:none}
+
+.hero{min-height:min(100svh,860px);display:flex;flex-direction:column;padding:22px max(5vw,18px) clamp(40px,6vw,80px)}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:16px;font-size:15px}
+.topbar .l{display:flex;align-items:center;gap:10px}
+.topbar img{width:40px;height:40px}
+.topbar .r{display:flex;align-items:center;gap:12px}
+.topbar .r::before{content:"";width:40px;height:1px;background:var(--ink)}
+.hero .mid{flex:1;display:grid;place-items:center;text-align:center;padding:40px 0}
+.hero h1 small{display:block;font-family:var(--brand);font-size:clamp(14px,1.6vw,17px);letter-spacing:.02em;color:var(--soft);margin-bottom:18px}
+.hero .lede{max-width:52ch;margin:26px auto 28px;font-size:18px;color:var(--ink)}
+
+.statement{background:var(--cream);color:var(--brown);text-align:center;padding:clamp(70px,12vw,150px) 18px}
+.cut{font-family:var(--display);font-size:clamp(72px,17vw,220px);line-height:.9;margin:0;
+  background:url(bridge.jpg) center 55%/cover;-webkit-background-clip:text;background-clip:text;color:transparent}
+.statement .sub{margin:22px auto 0;color:#5B4335;font-size:17px}
+
+nav.scroll{display:flex;gap:4px;flex-wrap:nowrap;overflow-x:auto;padding:10px max(5vw,18px);background:rgba(26,17,13,.92);border-bottom:1px solid var(--line);backdrop-filter:blur(8px)}
+nav.scroll a{flex:none;text-decoration:none;padding:8px 14px;border-radius:999px;font-size:14.5px;color:var(--soft)}
+nav.scroll a:hover{color:var(--ink);background:var(--card)}
+@media(min-width:900px){nav.scroll{position:sticky;top:0;z-index:10;justify-content:center}}
+
+.letter{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:clamp(24px,5vw,72px);align-items:center}
+.photo{position:relative;border-radius:4px;overflow:hidden;aspect-ratio:4/5}
+.photo img{width:100%;height:100%;object-fit:cover;display:block}
+.photo figcaption{position:absolute;left:18px;right:18px;bottom:16px;font-family:var(--display);font-size:clamp(22px,2.6vw,30px);line-height:1.15;color:var(--cream);text-shadow:0 2px 18px rgba(0,0,0,.6)}
+.sign{font-family:var(--display);font-size:30px}
+
+.kinds{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:28px}
+.kind{background:rgba(26,17,13,.35);border:1px solid var(--line);border-radius:6px;padding:22px}
+.kind .dot{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;margin-bottom:16px;border:1px solid var(--cream)}
+.kind .dot svg{width:20px;height:20px}
+.kind h3{font-family:var(--display);font-weight:400;font-size:30px;margin-bottom:6px}
+.kind p{font-size:15px;margin:0;color:var(--soft)}
+.k-move .dot{background:var(--cream);color:var(--brown)}
+.k-walk .dot{background:var(--rose);border-color:var(--rose);color:var(--brown)}
+.k-rest .dot{border-style:dashed}
+
+.tabs{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px;margin:24px 0 20px}
+.tab{flex:none;scroll-snap-align:start;min-height:46px;padding:8px 16px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer;text-align:left;line-height:1.2}
+.tab small{display:block;color:var(--soft);font-size:13px}
+.tab[aria-selected=true]{background:var(--cream);color:var(--brown);border-color:var(--cream)}
+.tab[aria-selected=true] small{color:#6B5445}
+.weekhead{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 24px;align-items:end;margin-bottom:16px}
+.weekhead h3{font-family:var(--display);font-weight:400;font-size:36px}
+.weekhead p{margin:4px 0 0}
+.prog{font-size:14px;color:var(--soft);white-space:nowrap}
+.days{display:grid;gap:8px}
+.day{display:grid;grid-template-columns:88px 104px minmax(0,1fr) 40px;gap:14px;align-items:center;background:var(--card);border-radius:6px;padding:14px 16px;cursor:pointer;border:1px solid transparent}
+.day:hover{border-color:var(--line)}
+.day .dt{font-weight:500;white-space:nowrap;line-height:1.2}
+.day .dt small{display:block;color:var(--soft);font-weight:400;font-size:13px}
+.tag{justify-self:start;font-size:13px;padding:4px 10px;border-radius:999px;white-space:nowrap;border:1px solid var(--cream)}
+.tag.move{background:var(--cream);color:var(--brown)}
+.tag.walk{background:var(--rose);border-color:var(--rose);color:var(--brown)}
+.tag.rest{border-style:dashed}
+.day .what{font-size:15.5px}
+.day .what a{color:var(--rose);font-weight:500;white-space:nowrap}
+.tick{width:30px;height:30px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;justify-self:end}
+.tick svg{width:16px;height:16px;opacity:0}
+.day.done{opacity:.55}
+.day.done .tick{background:var(--rose);border-color:var(--rose)}
+.day.done .tick svg{opacity:1}
+.note{margin-top:18px;font-size:14.5px;color:var(--soft)}
+
+.vids{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:26px}
+.vid{display:flex;flex-direction:column;gap:6px;background:var(--card);border:1px solid var(--line);border-radius:6px;padding:22px;text-decoration:none;min-height:160px}
+.vid:hover{border-color:var(--rose)}
+.vid .len{font-size:13px;color:var(--soft)}
+.vid h3{font-family:var(--display);font-weight:400;font-size:28px}
+.vid p{font-size:14.5px;margin:0;color:var(--soft)}
+.vid .go{margin-top:auto;font-size:14px;font-weight:500;color:var(--rose)}
+
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,5vw,64px)}
+.list{list-style:none;padding:0;margin:0;display:grid;gap:16px}
+.list li{padding-left:28px;position:relative}
+.list li::before{content:"";position:absolute;left:0;top:.45em;width:12px;height:12px;border-radius:50%;border:1px solid var(--rose)}
+.list b{font-weight:500}
+
+.checkin{min-height:min(90svh,780px);display:flex;align-items:flex-end}
+.checkin .film::after{background:linear-gradient(180deg,rgba(26,17,13,.3),rgba(26,17,13,.9) 70%)}
+.offers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:24px}
+.offer{background:rgba(26,17,13,.55);backdrop-filter:blur(8px);border:1px solid var(--line);border-radius:6px;padding:24px;display:flex;flex-direction:column;gap:8px}
+.offer .when{font-size:13.5px;color:var(--soft)}
+.offer h3{font-family:var(--display);font-weight:400;font-size:30px}
+.offer p{font-size:15px;margin:0}
+.offer.feat{background:var(--wine2);border-color:var(--wine2)}
+.contact{margin-top:22px;font-size:15px}
+
+.jan{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,5vw,64px);align-items:center}
+.sched{display:grid;margin-top:8px}
+.slot{display:grid;grid-template-columns:120px minmax(0,1fr);gap:16px;padding:14px 0;border-bottom:1px solid var(--line)}
+.slot .d{font-weight:500;white-space:nowrap}
+.slot span{color:var(--soft);font-size:14.5px;display:block}
+.cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+footer{padding:44px max(5vw,18px) 56px;text-align:center;color:var(--soft);font-size:14px;background:var(--bg)}
+footer img{width:64px;height:64px;display:block;margin:0 auto 12px}
+
+@media(max-width:900px){.kinds{grid-template-columns:repeat(2,minmax(0,1fr))}.vids,.offers{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:700px){.letter,.cols,.jan{grid-template-columns:minmax(0,1fr)}.photo{aspect-ratio:4/3}}
+@media(max-width:600px){.vids,.offers,.kinds{grid-template-columns:minmax(0,1fr)}
+  .topbar .r{display:none}
+  .day{grid-template-columns:minmax(0,1fr) 34px;grid-template-areas:"dt tick" "tag tick" "what what";gap:6px 10px}
+  .day .dt{grid-area:dt}.day .tag{grid-area:tag}.day .what{grid-area:what}.day .tick{grid-area:tick;align-self:start}
+  .slot{grid-template-columns:minmax(0,1fr);gap:2px}}
+
+.dock{display:none}
+@media(max-width:899px){
+  nav.scroll{display:none}
+  .dock{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:30;
+    background:rgba(36,23,15,.92);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:22px;padding:6px;box-shadow:0 10px 30px rgba(0,0,0,.45)}
+  .dock a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:56px;border-radius:16px;text-decoration:none;font-size:12.5px;color:var(--soft)}
+  .dock a svg{width:22px;height:22px}
+  .dock a.on{background:var(--cream);color:var(--brown)}
+  body{padding-bottom:96px}
+}
+@media (prefers-reduced-motion:reduce){.film video{display:none}.film{background:center/cover}}
+</style>
+</head>
+<body class="locked">
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  
+  <symbol id="rh" viewBox="0 0 100 100">
+    <circle cx="50" cy="50" r="47" fill="none" stroke="currentColor" stroke-width="1.6"/>
+    <text x="50" y="45" text-anchor="middle" font-family="Instrument Serif, Georgia, serif" font-size="30" fill="currentColor">R</text>
+    <text x="50" y="70" text-anchor="middle" font-family="Instrument Serif, Georgia, serif" font-size="30" fill="currentColor">H</text>
+    <path d="M30 77 q5 -3.5 10 0 t10 0 t10 0 t10 0" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+    <path d="M30 83 q5 -3.5 10 0 t10 0 t10 0 t10 0" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="i-move" viewBox="0 0 24 24"><circle cx="12" cy="5" r="2" fill="currentColor"/><path d="M4 20l5-6 3 2 3-5 5 9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-walk" viewBox="0 0 24 24"><path d="M3 15c3-3 6 3 9 0s6 3 9 0M3 9c3-3 6 3 9 0s6 3 9 0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+  <symbol id="i-stretch" viewBox="0 0 24 24"><path d="M3 18c4-10 14-10 18 0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="12" cy="18" r="1.6" fill="currentColor"/></symbol>
+  <symbol id="i-rest" viewBox="0 0 24 24"><path d="M16 4a8 8 0 1 0 4 12A7 7 0 0 1 16 4z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M10 9.5v5l4.5-2.5z" fill="currentColor"/></symbol>
+  <symbol id="i-leaf" viewBox="0 0 24 24"><path d="M5 19c0-8 5-13 14-14-1 9-6 14-14 14zM5 19l7-7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+  <symbol id="i-cal" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3.5 10h17M8 3v4M16 3v4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M8.5 14.5l2 2 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-tick" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#3c2a20" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</svg>
+
+<div id="lock">
+  <div class="film"><video src="silhouette.mp4" poster="silhouette.jpg" autoplay muted loop playsinline></video></div>
+  <form id="lockform" autocomplete="off">
+    <img class="logo" src="logo.png" alt="The River House Studio">
+    <h1>Members only.</h1>
+    <p style="margin:0 auto">Pop in the password from your message to open your December guide.</p>
+    <label for="pw" class="small muted" style="position:absolute;left:-9999px">Password</label>
+    <input id="pw" type="password" placeholder="Password" autocapitalize="none" spellcheck="false">
+    <button class="btn" type="submit" style="width:100%">Open my guide</button>
+    <p id="err" role="alert"></p>
+  </form>
+</div>
+
+<main>
+<section class="hero" style="position:relative">
+  <div class="film"><video src="glow.mp4" poster="glow.jpg" autoplay muted loop playsinline></video></div>
+  <div class="topbar over"><div class="l"><img class="logo" src="logo.png" alt="The River House Studio">The River House Studio</div><div class="r">December Guide</div></div>
+  <div class="mid over"><div>
+    <h1><small>The River House guide to a</small>Slow &amp; Calm December.</h1>
+    <p class="lede">The studio doors are closed for December, but you're not on your own. A gentle, week-by-week plan to keep you moving, stretching and feeling like yourself until we're back on Tuesday 5 January.</p>
+    <a class="btn" href="#plan">Open my plan</a>
+  </div></div>
+</section>
+<section class="statement"><p class="cut">December.</p><p class="sub">Keep moving, just softer.</p></section>
+
+<nav class="scroll" aria-label="Sections">
+  <a href="#letter">A note from me</a><a href="#kinds">Four kinds of day</a><a href="#plan">My plan</a><a href="#videos">Video library</a><a href="#nourish">Nourish</a><a href="#checkin">Check in with me</a><a href="#january">January</a>
+</nav>
+
+<section class="band" id="letter">
+  <div class="wrap letter">
+    <figure class="photo" style="margin:0"><img src="plank.jpg" alt="A River House member mid-class in low purple light"><figcaption>"December isn't about doing more. It's about not letting go of yourself."</figcaption></figure>
+    <div>
+      <p>Hi lovely,</p>
+      <p>This is my first December with you all, and I wanted to make sure the break doesn't feel like the lights just went off. Some days you'll want a proper workout. Some days you'll just want to get outside with your coffee or matcha and walk. Some days a stretch on the living room floor is plenty. All of that counts.</p>
+      <p>Today, as I write this, I'm walking in the rain. I worked out twice yesterday, so today isn't a training day, but I still want to move. A walk, some work, maybe a stretch later to wake my body up. That's the energy of this guide: <b>keep moving, just softer</b>.</p>
+      <p>Follow the plan, swap days around, and tick things off as you go. Your ticks are saved on your own phone.</p>
+      <p class="sign">Kimmy x</p>
+    </div>
+  </div>
+</section>
+
+<section class="band alt" id="kinds">
+  <div class="wrap">
+    <h2>Four kinds of day</h2>
+    <p class="muted">Each week mixes all four. Feel like swapping a Move day for a Walk? Do it. Listening to your body is the plan.</p>
+    <div class="kinds">
+      <div class="kind k-move"><div class="dot"><svg><use href="#i-move"/></svg></div><h3>Move</h3><p>A 20–30 minute Pilates video, ideally in the morning before the day takes over.</p></div>
+      <div class="kind k-walk"><div class="dot"><svg><use href="#i-walk"/></svg></div><h3>Walk</h3><p>30–45 minutes outside. AirPods in with an audiobook, a podcast or music, or ring someone and talk.</p></div>
+      <div class="kind k-stretch"><div class="dot"><svg><use href="#i-stretch"/></svg></div><h3>Stretch</h3><p>For the quieter days when you don't want to work out. 10–20 minutes to wake your body up.</p></div>
+      <div class="kind k-rest"><div class="dot"><svg><use href="#i-rest"/></svg></div><h3>Rest</h3><p>A proper day off. Sleep in, be with your people, drink water. Rest is part of training.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="plan" style="background:var(--bg2)">
+  <div class="wrap">
+    <h2>My plan</h2>
+    <p class="muted">Your day-to-day. Find today, do it, then tap the row to tick it off. Video links open Move with Nicole on YouTube.</p>
+    <div class="tabs" role="tablist" id="tabs"></div>
+    <div id="week"></div>
+    <p class="note">Pregnant, recently had a baby, or managing an injury? Check with your GP or midwife before starting anything new, and message me so I can suggest the right swaps for you.</p>
+  </div>
+</section>
+
+<section class="band" id="videos">
+  <div class="wrap">
+    <h2>Your video library</h2>
+    <p class="muted">All from Move with Nicole on YouTube, free and no equipment needed beyond a mat. Each card opens her channel on that kind of session, so pick whichever one calls you.</p>
+    <div class="vids" id="vids"></div>
+  </div>
+</section>
+
+<section class="band alt" id="nourish">
+  <div class="wrap cols">
+    <div>
+      <h2>Nourish, don't punish.</h2>
+      <p>Christmas is for eating. Have the roast, have the mince pies, have seconds if you want them. There's no "making up for it" here.</p>
+      <p>What I'd love is for you to eat <b>consciously</b>: notice how food makes you feel, and keep a few anchors in place so you go into January feeling good, not sluggish.</p>
+      <p class="muted small">More on this in the new year, as I'm working with a nutritionist on something just for River House.</p>
+    </div>
+    <ul class="list">
+      <li><b>Protein at breakfast.</b> Eggs, Greek yoghurt or a protein-y smoothie keeps you steady before the grazing starts.</li>
+      <li><b>Water between the drinks.</b> A glass of water alongside every mulled wine or Prosecco is a game changer the next morning.</li>
+      <li><b>Something green on the plate.</b> Fill half the plate with veg first, then go for everything else.</li>
+      <li><b>Walk after a big meal.</b> Even ten minutes round the block after Christmas dinner helps your digestion and your mood.</li>
+      <li><b>Notice the slump foods.</b> Lots of sugar, crisps, ultra-processed snacks and alcohol aren't "bad", but they're not fuel. Enjoy them, and notice how you feel after.</li>
+      <li><b>Protect your sleep.</b> Late nights happen. Try to keep a couple of early nights each week.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="band checkin" id="checkin">
+  <div class="film"><img src="bridge.jpg" alt=""></div>
+  <div class="wrap over" style="width:100%">
+    <h2>Check in with me</h2>
+    <p class="muted">I'm still here. Studio closed doesn't mean me gone.</p>
+    <div class="offers">
+      <div class="offer"><span class="when">Every week</span><h3>Weekly check-in</h3><p>Message me how your week went: what you did, how your body feels, what's getting in the way. I'll come back to you with a nudge or a swap.</p></div>
+      <div class="offer feat"><span class="when">Book a slot</span><h3>1-1 plan call</h3><p>A short call just for you to talk through how you're feeling and shape a plan around your body and your December. Ask me for a time.</p></div>
+      <div class="offer"><span class="when">Maybe</span><h3>Online class</h3><p>I'm thinking about a live online class or two over the break. Would you join? Reply "online" and let me know which day suits you.</p></div>
+    </div>
+    <p class="contact">Message me on WhatsApp, DM <a href="https://www.instagram.com/theriverhousestudio/">@theriverhousestudio</a>, or email hello.riverhousestudio@gmail.com.</p>
+  </div>
+</section>
+
+<section class="band" id="january">
+  <div class="wrap jan">
+    <div>
+      <h2>January: Awaken.</h2>
+      <p>We're back on <b>Tuesday 5 January</b> with monthly memberships, a new theme each month and the full January timetable ready to book now.</p>
+      <p>Booking is open, but nothing is charged until 5 January. Use the free reserve-your-spot pass to hold your place now.</p>
+      <div class="cta">
+        <a class="btn" href="https://time2book.me/theriverhousestudio">Reserve my spot</a>
+        <a class="btn ghost" href="https://www.theriverhousestudio.co.uk">Visit the website</a>
+      </div>
+    </div>
+    <div>
+    <figure class="photo" style="margin:0 0 18px;aspect-ratio:4/3"><img src="class.jpg" alt="A River House class with mats and Pilates balls"></figure>
+    <div class="sched">
+      <div class="slot"><div class="d">Tuesday</div><div>Pilates Root<span>with Kimmy</span></div></div>
+      <div class="slot"><div class="d">Thursday</div><div>Pilates Rise<span>with Natalie</span></div></div>
+      <div class="slot"><div class="d">Sunday</div><div>Full Body Flow<span>with Kimmy</span></div></div>
+      <div class="slot"><div class="d">Last Thursday</div><div>Yoga<span>with Salima, included in memberships</span></div></div>
+    </div></div>
+  </div>
+</section>
+<nav class="dock" aria-label="Quick menu">
+  <a href="#plan" data-s="plan"><svg><use href="#i-cal"/></svg>My plan</a>
+  <a href="#videos" data-s="videos"><svg><use href="#i-play"/></svg>Videos</a>
+  <a href="#nourish" data-s="nourish"><svg><use href="#i-leaf"/></svg>Nourish</a>
+  <a href="#checkin" data-s="checkin"><svg><use href="#i-chat"/></svg>Check in</a>
+</nav>
+</main>
+
+<footer>
+  <img class="logo" src="logo.png" alt="The River House Studio">
+  The River House Studio · Barking Riverside · Move with intention<br>
+  This guide is for River House members. Please don't share the password.
+</footer>
+
+<script>
+{
+const PASSWORD = 'riverhouse'; // change this to whatever you send members
+const store = {get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+const ss = {get(k){try{return sessionStorage.getItem(k)}catch(e){return null}},set(k,v){try{sessionStorage.setItem(k,v)}catch(e){}}};
+const lock = document.getElementById('lock');
+const unlock = () => {document.body.classList.remove('locked');lock.remove()};
+if (ss.get('rh-open') === '1' || store.get('rh-open') === '1') unlock();
+document.getElementById('lockform').addEventListener('submit', e => {
+  e.preventDefault();
+  const v = document.getElementById('pw').value.trim().toLowerCase();
+  if (v === PASSWORD) {ss.set('rh-open','1');store.set('rh-open','1');unlock()}
+  else document.getElementById('err').textContent = "That's not quite it. Check your message from Kimmy.";
+});
+
+const YT = q => 'https://www.youtube.com/@MoveWithNicole/search?query=' + encodeURIComponent(q);
+const href = v => v.url || YT(v.q);
+const V = {
+  morning:{t:'Morning Pilates',len:'Mornings',d:'A gentle full-body wake-up. Perfect with your first coffee or matcha.',url:'https://youtu.be/Wnwo1MvW-Ug'},
+  full:{t:'Full body Pilates',len:'Stronger days',d:'Your proper studio-feel session for the days you\u2019ve got the energy.',url:'https://youtu.be/NXtxjMjMs0Y'},
+  core:{t:'Strength & flexibility',len:'Strength',d:'Build strength and open up at the same time. Slow and controlled.',url:'https://youtu.be/ecZ09liTiFI'},
+  standing:{t:'Standing Pilates',len:'Knee-friendly',d:'No getting down on the floor. Kind to knees.',url:'https://youtu.be/ASAWSZ3Zrns'},
+  stretch:{t:'Full body stretch',len:'15–20 min',d:'For quiet days. Hips, back, shoulders, the lot.',q:'full body stretch'},
+  bed:{t:'Gentle evening flow',len:'Evenings',d:'Kimmy\u2019s pick for winding down at night, especially after a long day or a late one.',url:'https://youtu.be/_Rg7nToY1dg'}
+};
+document.getElementById('vids').innerHTML = Object.values(V).map(v =>
+  `<a class="vid" href="${href(v)}"><span class="len">${v.len}</span><h3>${v.t}</h3><p>${v.d}</p><span class="go">${v.url?'Watch now →':'Find on YouTube →'}</span></a>`).join('');
+
+const L = k => ` <a href="${href(V[k])}">${V[k].t} ↗</a>`;
+const WEEKS = [
+  {n:'Ease in',dates:'Thu 3 – Sun 6 Dec',intro:'Your first few days without the studio. Keep it light and find your rhythm.',days:[
+    ['Thu','3 Dec','walk','A slow walk with something good in your ears. Notice how your body feels after the last few weeks of classes.'],
+    ['Fri','4 Dec','stretch','Ten minutes on the floor before bed.'+L('bed')],
+    ['Sat','5 Dec','move','Your first home session.'+L('morning')],
+    ['Sun','6 Dec','rest','Rest. Sunday class would usually be today, so enjoy the lie-in.']]},
+  {n:'Week 1 · Settle',dates:'Mon 7 – Sun 13 Dec',intro:'Build the habit. Three move days, two walks, a stretch and a full rest.',days:[
+    ['Mon','7 Dec','move','Start the week strong.'+L('morning')],
+    ['Tue','8 Dec','walk','Your usual Root night. Swap it for a 30-minute walk, then a glass of water.'],
+    ['Wed','9 Dec','stretch','A quieter day. Stretch out hips and back.'+L('stretch')],
+    ['Thu','10 Dec','move','Strength and stretch in one.'+L('core')],
+    ['Fri','11 Dec','walk','Walk to or from something you were going to do anyway.'],
+    ['Sat','12 Dec','move','Your longer session of the week.'+L('full')],
+    ['Sun','13 Dec','rest','Full rest. You earned it.']]},
+  {n:'Week 2 · Steady',dates:'Mon 14 – Sun 20 Dec',intro:'Christmas parties are starting. Morning movement means the evenings are yours.',days:[
+    ['Mon','14 Dec','move','Get it done before the day runs away.'+L('morning')],
+    ['Tue','15 Dec','walk','Longer walk today, 40 minutes. Ring someone you’ve been meaning to catch up with.'],
+    ['Wed','16 Dec','move','Standing session, no floor needed.'+L('standing')],
+    ['Thu','17 Dec','stretch','Morning after the work do? Gentle stretch, water, breakfast with protein.'+L('stretch')],
+    ['Fri','18 Dec','move','Your stronger session.'+L('full')],
+    ['Sat','19 Dec','walk','Weekend walk somewhere you love: the river, the park, the high street.'],
+    ['Sun','20 Dec','rest','Rest and get organised for Christmas week.']]},
+  {n:'Week 3 · Soften',dates:'Mon 21 – Sun 27 Dec',intro:'Christmas week. Anything you do this week is a win. Keep it short and joyful.',days:[
+    ['Mon','21 Dec','move','Twenty minutes before the madness.'+L('morning')],
+    ['Tue','22 Dec','walk','Walk while you do your last bits of shopping. Steps count.'],
+    ['Wed','23 Dec','stretch','Ten minutes to reset.'+L('bed')],
+    ['Thu','24 Dec','move','Christmas Eve strength session, then enjoy your evening.'+L('core')],
+    ['Fri','25 Dec','walk','Merry Christmas. A walk after dinner, with whoever you can drag along.'],
+    ['Sat','26 Dec','stretch','Boxing Day: slow stretch on the living room floor.'+L('stretch')],
+    ['Sun','27 Dec','rest','Rest. No guilt. Just enjoy it.']]},
+  {n:'Week 4 · Ready to Awaken',dates:'Mon 28 Dec – Sun 3 Jan',intro:'Wake your body back up gently, so 5 January feels exciting, not scary.',days:[
+    ['Mon','28 Dec','walk','Fresh air walk. Think about what you want from 2027.'],
+    ['Tue','29 Dec','move','Back to it.'+L('full')],
+    ['Wed','30 Dec','stretch','Hips and back after a week of sitting.'+L('stretch')],
+    ['Thu','31 Dec','move','New Year’s Eve morning session, then go and celebrate.'+L('morning')],
+    ['Fri','1 Jan','rest','Happy New Year. Rest, water, sleep.'],
+    ['Sat','2 Jan','walk','First walk of the year. 30–45 minutes.'],
+    ['Sun','3 Jan','move','One last home session before we’re back.'+L('core')]]}
+];
+const tabs = document.getElementById('tabs'), week = document.getElementById('week');
+const key = (w,i) => 'rh-d-' + w + '-' + i;
+const lbl = {move:'Move',walk:'Walk',stretch:'Stretch',rest:'Rest'};
+let cur = 0;
+const today = new Date();
+WEEKS.forEach((w,wi) => w.days.forEach(d => {
+  const yr = d[1].includes('Jan') ? 2027 : 2026;
+  if (new Date(d[1] + ' ' + yr).toDateString() === today.toDateString()) cur = wi;
+}));
+function render(){
+  tabs.innerHTML = WEEKS.map((w,i) => `<button class="tab" role="tab" aria-selected="${i===cur}" data-i="${i}">${w.n}<small>${w.dates}</small></button>`).join('');
+  const w = WEEKS[cur];
+  const done = w.days.filter((d,i) => store.get(key(cur,i)) === '1').length;
+  week.innerHTML = `<div class="weekhead"><div><h3>${w.n}</h3><p class="muted">${w.intro}</p></div><span class="prog">${done} of ${w.days.length} done</span></div>
+  <div class="days">${w.days.map((d,i) => `<div class="day ${store.get(key(cur,i))==='1'?'done':''}" tabindex="0" role="checkbox" aria-checked="${store.get(key(cur,i))==='1'}" data-i="${i}">
+    <div class="dt">${d[0]}<small>${d[1]}</small></div><span class="tag ${d[2]}">${lbl[d[2]]}</span><div class="what">${d[3]}</div><span class="tick"><svg><use href="#i-tick"/></svg></span></div>`).join('')}</div>`;
+}
+tabs.addEventListener('click', e => {const b = e.target.closest('.tab'); if (b){cur = +b.dataset.i; render()}});
+const toggle = el => {const k = key(cur, el.dataset.i); store.set(k, store.get(k)==='1' ? '0' : '1'); render()};
+week.addEventListener('click', e => {if (e.target.closest('a')) return; const d = e.target.closest('.day'); if (d) toggle(d)});
+week.addEventListener('keydown', e => {const d = e.target.closest('.day'); if (d && (e.key===' '||e.key==='Enter')){e.preventDefault(); toggle(d)}});
+
+const dockLinks=[...document.querySelectorAll('.dock a')];
+if('IntersectionObserver' in window){const dockObs=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting)dockLinks.forEach(a=>a.classList.toggle('on',a.dataset.s===e.target.id))})},{rootMargin:'-45% 0px -50% 0px'});
+['plan','videos','nourish','checkin'].forEach(id=>{const el=document.getElementById(id);if(el)dockObs.observe(el)});}
+render();
+}
+</script>
+</body>
+</html>

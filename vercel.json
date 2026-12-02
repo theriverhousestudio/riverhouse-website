@@ -1,5 +1,7 @@
 {
   "rewrites": [
+    { "source": "/december", "destination": "/december/index.html" },
+    { "source": "/december/", "destination": "/december/index.html" },
     { "source": "/(.*)", "destination": "/index.html" }
   ]
 }
