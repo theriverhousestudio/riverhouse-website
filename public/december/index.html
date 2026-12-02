@@ -150,6 +150,11 @@ nav.scroll a:hover{color:var(--ink);background:var(--card)}
 .list li::before{content:"";position:absolute;left:0;top:.45em;width:12px;height:12px;border-radius:50%;border:1px solid var(--rose)}
 .list b{font-weight:500}
 
+.photoband .film::after{background:linear-gradient(180deg,rgba(26,17,13,.35),rgba(26,17,13,.82) 45%,rgba(26,17,13,.92))}
+.photoband .film img{object-position:center 40%}
+.photoband .vid{background:rgba(26,17,13,.55);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.photo.banner{aspect-ratio:16/9}.photo.banner img{object-position:center 62%}
+@media(max-width:600px){.photo.banner{aspect-ratio:4/3}}
 .checkin{min-height:min(90svh,780px);display:flex;align-items:flex-end}
 .checkin .film::after{background:linear-gradient(180deg,rgba(26,17,13,.3),rgba(26,17,13,.9) 70%)}
 .offers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:24px}
@@ -243,7 +248,7 @@ footer img{width:64px;height:64px;display:block;margin:0 auto 12px}
 
 <section class="band" id="letter">
   <div class="wrap letter">
-    <figure class="photo" style="margin:0"><img src="plank.jpg" alt="A River House member mid-class in low purple light"><figcaption>"December isn't about doing more. It's about not letting go of yourself."</figcaption></figure>
+    <figure class="photo" style="margin:0"><img src="kimmy.jpg" alt="Kimmy adjusting a member during a River House class"><figcaption>"December isn't about doing more. It's about not letting go of yourself."</figcaption></figure>
     <div>
       <p>Hi lovely,</p>
       <p>This is my first December with you all, and I wanted to make sure the break doesn't feel like the lights just went off. Some days you'll want a proper workout. Some days you'll just want to get outside with your coffee or matcha and walk. Some days a stretch on the living room floor is plenty. All of that counts.</p>
@@ -280,8 +285,9 @@ footer img{width:64px;height:64px;display:block;margin:0 auto 12px}
 
 <section class="band" id="videos">
   <div class="wrap">
+    <figure class="photo banner" style="margin:0 0 28px"><img src="plank2.jpg" alt="A member holding a plank in warm purple and orange light"></figure>
     <h2>Your video library</h2>
-    <p class="muted">All from Move with Nicole on YouTube, free and no equipment needed beyond a mat. Each card opens her channel on that kind of session, so pick whichever one calls you.</p>
+    <p class="muted">All from Move with Nicole on YouTube, free and no equipment needed beyond a mat. Each card opens a video I’ve picked for you.</p>
     <div class="vids" id="vids"></div>
   </div>
 </section>
@@ -293,6 +299,7 @@ footer img{width:64px;height:64px;display:block;margin:0 auto 12px}
       <p>Christmas is for eating. Have the roast, have the mince pies, have seconds if you want them. There's no "making up for it" here.</p>
       <p>What I'd love is for you to eat <b>consciously</b>: notice how food makes you feel, and keep a few anchors in place so you go into January feeling good, not sluggish.</p>
       <p class="muted small">More on this in the new year, as I'm working with a nutritionist on something just for River House.</p>
+      <figure class="photo" style="margin:22px 0 0;aspect-ratio:4/5"><img src="legs.jpg" alt="Members mid-class with a water bottle in front"></figure>
     </div>
     <ul class="list">
       <li><b>Protein at breakfast.</b> Eggs, Greek yoghurt or a protein-y smoothie keeps you steady before the grazing starts.</li>
