@@ -82,6 +82,9 @@ nav.scroll a:hover{color:var(--ink);background:var(--card)}
 .photo figcaption{position:absolute;left:18px;right:18px;bottom:16px;font-family:var(--display);font-size:clamp(22px,2.6vw,30px);line-height:1.15;color:var(--cream);text-shadow:0 2px 18px rgba(0,0,0,.6)}
 .sign{font-family:var(--display);font-size:30px}
 
+.kwrap{margin-top:clamp(36px,5vw,64px)}
+.kh{font-family:var(--display);font-weight:400;font-size:clamp(28px,3.4vw,38px)}
+.kwrap>p.muted{margin-top:6px}
 .kinds{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:28px}
 .kind{background:rgba(26,17,13,.35);border:1px solid var(--line);border-radius:6px;padding:22px}
 .kind .dot{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;margin-bottom:16px;border:1px solid var(--cream)}
@@ -214,7 +217,8 @@ footer img{width:64px;height:64px;display:block;margin:0 auto 12px}
 
 @media(max-width:900px){.kinds{grid-template-columns:repeat(2,minmax(0,1fr))}.vids,.offers{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:700px){.letter,.cols,.jan{grid-template-columns:minmax(0,1fr)}.photo{aspect-ratio:4/3}}
-@media(max-width:600px){.vids,.offers,.kinds{grid-template-columns:minmax(0,1fr)}
+@media(max-width:600px){.vids,.offers{grid-template-columns:minmax(0,1fr)}
+  .kinds{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.kind{padding:16px}.kind h3{font-size:24px}.kind p{font-size:15px}.kind .dot{width:32px;height:32px;margin-bottom:10px}
   .topbar .r{display:none}
   .day{grid-template-columns:minmax(0,1fr) 34px;grid-template-areas:"dt tick" "tag tick" "what what";gap:6px 10px}
   .day .dt{grid-area:dt}.day .tag{grid-area:tag}.day .what{grid-area:what}.day .tick{grid-area:tick;align-self:start}
@@ -223,7 +227,7 @@ footer img{width:64px;height:64px;display:block;margin:0 auto 12px}
 .dock{display:none}
 @media(max-width:899px){
   nav.scroll{display:none}
-  .dock{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:30;
+  .dock{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:30;
     background:rgba(36,23,15,.92);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:22px;padding:6px;box-shadow:0 10px 30px rgba(0,0,0,.45)}
   .dock a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:56px;border-radius:16px;text-decoration:none;font-size:14px;color:var(--soft)}
   .dock a svg{width:22px;height:22px}
@@ -284,7 +288,7 @@ window.__rhErr=[];window.addEventListener('error',function(e){try{window.__rhErr
 <section class="statement"><p class="cut">December.</p><p class="sub">Keep moving, just softer.</p></section>
 
 <nav class="scroll" aria-label="Sections">
-  <a href="#letter">A note from me</a><a href="#kinds">Four ways to stay active</a><a href="#plan">Your plan</a><a href="#videos">Video library</a><a href="#nourish">Nourish</a><a href="#checkin">Sunday check-in</a><a href="#january">January</a>
+  <a href="#letter">A note from me</a><a href="#plan">Your plan</a><a href="#checkin">Sunday check-in</a>
 </nav>
 
 <section class="band" id="letter">
@@ -299,11 +303,8 @@ window.__rhErr=[];window.addEventListener('error',function(e){try{window.__rhErr
       <p class="sign">Kimmy x</p>
     </div>
   </div>
-</section>
-
-<section class="band alt" id="kinds">
-  <div class="wrap">
-    <h2>Four ways to stay active</h2>
+  <div class="wrap kwrap">
+    <h3 class="kh">Four ways to stay active</h3>
     <p class="muted">Whether it's a full-body workout or stretching on your living room floor, listening to your body is the plan this season.</p>
     <div class="kinds">
       <div class="kind k-move"><div class="dot"><svg><use href="#i-move"/></svg></div><h3>Move</h3><p>Pilates on Tuesday and Thursday evenings and Sunday mornings, just like class. Pick one of the videos below.</p></div>
@@ -313,6 +314,8 @@ window.__rhErr=[];window.addEventListener('error',function(e){try{window.__rhErr
     </div>
   </div>
 </section>
+
+
 
 <section class="band" id="plan" style="background:var(--bg2)">
   <div class="wrap">
@@ -328,31 +331,13 @@ window.__rhErr=[];window.addEventListener('error',function(e){try{window.__rhErr
 <section class="band" id="videos">
   <div class="wrap">
     <figure class="photo banner" style="margin:0 0 28px"><img src="plank2.jpg" alt="A member holding a plank in warm purple and orange light"></figure>
-    <h2>Your video library</h2>
+    <h2>The videos</h2>
     <p class="muted">All from Move with Nicole on YouTube, free and no equipment needed beyond a mat. Each card opens a video I’ve picked for you.</p>
     <div class="vids" id="vids"></div>
   </div>
 </section>
 
-<section class="band alt" id="nourish">
-  <div class="wrap cols">
-    <div>
-      <h2>Nourish, don't punish.</h2>
-      <p>Christmas is for eating. Have the roast, have the mince pies, have seconds if you want them. There's no "making up for it" here.</p>
-      <p>What I'd love is for you to eat <b>consciously</b>: notice how food makes you feel, and keep a few anchors in place so you go into January feeling good, not sluggish.</p>
-      <p class="muted small">More on this in the new year, as I'm working with a nutritionist on something just for River House.</p>
-      <figure class="photo" style="margin:22px 0 0;aspect-ratio:4/5"><img src="legs.jpg" alt="Members mid-class with a water bottle in front"></figure>
-    </div>
-    <ul class="list">
-      <li><b>Protein at breakfast.</b> Eggs, Greek yoghurt or a protein-y smoothie keeps you steady before the grazing starts.</li>
-      <li><b>Water between the drinks.</b> A glass of water alongside every mulled wine or Prosecco is a game changer the next morning.</li>
-      <li><b>Something green on the plate.</b> Fill half the plate with veg first, then go for everything else.</li>
-      <li><b>Walk after a big meal.</b> Even ten minutes round the block after Christmas dinner helps your digestion and your mood.</li>
-      <li><b>Notice the slump foods.</b> Lots of sugar, crisps, ultra-processed snacks and alcohol aren't "bad", but they're not fuel. Enjoy them, and notice how you feel after.</li>
-      <li><b>Protect your sleep.</b> Late nights happen. Try to keep a couple of early nights each week.</li>
-    </ul>
-  </div>
-</section>
+
 
 <section class="band checkin" id="checkin">
   <div class="film"><img src="bridge.jpg" alt=""></div>
@@ -378,39 +363,18 @@ window.__rhErr=[];window.addEventListener('error',function(e){try{window.__rhErr
   </div>
 </section>
 
-<section class="band" id="january">
-  <div class="wrap jan">
-    <div>
-      <h2>January: Awaken.</h2>
-      <p>We're back on <b>Tuesday 5 January</b> with monthly memberships, a new theme each month and the full January timetable ready to book now.</p>
-      <p>Booking is open, but nothing is charged until 5 January. Use the free reserve-your-spot pass to hold your place now.</p>
-      <div class="cta">
-        <a class="btn" href="https://time2book.me/theriverhousestudio">Reserve my spot</a>
-        <a class="btn ghost" href="https://www.theriverhousestudio.co.uk">Visit the website</a>
-      </div>
-    </div>
-    <div>
-    <figure class="photo" style="margin:0 0 18px;aspect-ratio:4/3"><img src="class.jpg" alt="A River House class with mats and Pilates balls"></figure>
-    <div class="sched">
-      <div class="slot"><div class="d">Tuesday</div><div>Pilates Root<span>with Kimmy</span></div></div>
-      <div class="slot"><div class="d">Thursday</div><div>Pilates Rise<span>with Natalie</span></div></div>
-      <div class="slot"><div class="d">Sunday</div><div>Full Body Flow<span>with Kimmy</span></div></div>
-      <div class="slot"><div class="d">Last Thursday</div><div>Yoga<span>with Salima, included in memberships</span></div></div>
-    </div></div>
-  </div>
-</section>
+
 <nav class="dock" aria-label="Quick menu">
+  <a href="#letter" data-s="letter"><svg><use href="#i-chat"/></svg>Note</a>
   <a href="#plan" data-s="plan"><svg><use href="#i-cal"/></svg>Your plan</a>
-  <a href="#videos" data-s="videos"><svg><use href="#i-play"/></svg>Videos</a>
-  <a href="#nourish" data-s="nourish"><svg><use href="#i-leaf"/></svg>Nourish</a>
-  <a href="#checkin" data-s="checkin"><svg><use href="#i-chat"/></svg>Check in</a>
+  <a href="#checkin" data-s="checkin"><svg><use href="#i-leaf"/></svg>Check-in</a>
 </nav>
 </main>
 
 <footer>
   <img class="logo" src="logo.png" alt="The River House Studio">
   The River House Studio · Barking Riverside · Move with intention<br>
-  This guide is for River House members. Please don't share the password.
+  Back in the studio Tuesday 5 January · <a href="https://time2book.me/theriverhousestudio">Reserve your spot</a><br>This guide is for River House members. Please don't share the password.
 </footer>
 
 <script>
@@ -604,8 +568,8 @@ week.addEventListener('click', e => {if (e.target.closest('a')) return; const d 
 week.addEventListener('keydown', e => {const d = e.target.closest('.day'); if (d && (e.key===' '||e.key==='Enter')){e.preventDefault(); toggle(d)}});
 
 const dockLinks=[...document.querySelectorAll('.dock a')];
-if('IntersectionObserver' in window){const dockObs=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting)dockLinks.forEach(a=>a.classList.toggle('on',a.dataset.s===e.target.id))})},{rootMargin:'-45% 0px -50% 0px'});
-['plan','videos','nourish','checkin'].forEach(id=>{const el=document.getElementById(id);if(el)dockObs.observe(el)});}
+if('IntersectionObserver' in window){const dockObs=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){const s=e.target.id==='videos'?'plan':e.target.id;dockLinks.forEach(a=>a.classList.toggle('on',a.dataset.s===s))}})},{rootMargin:'-45% 0px -50% 0px'});
+['letter','plan','videos','checkin'].forEach(id=>{const el=document.getElementById(id);if(el)dockObs.observe(el)});}
 render();
 
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
