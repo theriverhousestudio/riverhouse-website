@@ -117,6 +117,23 @@ nav.scroll a:hover{color:var(--ink);background:var(--card)}
 .day.done{opacity:.55}
 .day.done .tick{background:var(--rose);border-color:var(--rose)}
 .day.done .tick svg{opacity:1}
+
+.qz{background:var(--wine);border:1px solid var(--line);border-radius:8px;padding:22px;margin:22px 0 8px}
+.qz.intro,.qz.done{display:flex;flex-wrap:wrap;gap:16px 24px;align-items:center;justify-content:space-between}
+.qz h3{font-family:var(--display);font-size:clamp(26px,3.4vw,34px);line-height:1.1;margin:6px 0 16px}
+.qz.intro h3{margin:0 0 4px}.qz p{margin:0}
+.qtop{display:flex;justify-content:space-between;align-items:center;color:var(--soft);font-size:15px}
+.qback,.linkbtn{background:none;border:0;color:var(--rose);cursor:pointer;min-height:44px;padding:0 4px;text-decoration:underline}
+.qbar{height:3px;background:var(--line);border-radius:3px;margin:8px 0 14px;overflow:hidden}.qbar i{display:block;height:100%;background:var(--rose)}
+.opts{display:grid;gap:10px}
+.opt{text-align:left;min-height:56px;padding:14px 18px;border-radius:8px;border:1px solid var(--line);background:rgba(26,17,13,.45);color:var(--ink);cursor:pointer;font-size:19px}
+.opt small{display:block;color:var(--soft);font-size:15.5px;margin-top:2px}
+.opt:hover,.opt:focus-visible{border-color:var(--cream);outline:none}
+.qlabel{color:var(--soft);font-size:15px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px!important}.chips span{border:1px solid var(--cream);border-radius:999px;padding:4px 12px;font-size:15.5px}
+.qact{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.pnote{flex-basis:100%;color:var(--rose);font-size:16px}
+.day.today{border-color:var(--rose)}
 .note{margin-top:18px;font-size:16px;color:var(--soft)}
 
 .vids{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:26px}
@@ -254,6 +271,7 @@ footer img{width:64px;height:64px;display:block;margin:0 auto 12px}
   <div class="wrap">
     <h2>My plan</h2>
     <p class="muted">Your day-to-day. Find today, do it, then tap the row to tick it off. Video links open Move with Nicole on YouTube.</p>
+    <div id="quiz"></div>
     <div class="tabs" role="tablist" id="tabs"></div>
     <div id="week"></div>
     <p class="note">Pregnant, recently had a baby, or managing an injury? Check with your GP or midwife before starting anything new, and message me so I can suggest the right swaps for you.</p>
@@ -404,25 +422,123 @@ const WEEKS = [
     ['Sat','2 Jan','walk','First walk of the year. 30–45 minutes.'],
     ['Sun','3 Jan','move','Last Sunday morning at home before we’re back on Tuesday.'+L('morning')]]}
 ];
-const tabs = document.getElementById('tabs'), week = document.getElementById('week');
-const key = (w,i) => 'rh-d-' + w + '-' + i;
+const tabs = document.getElementById('tabs'), week = document.getElementById('week'), quiz = document.getElementById('quiz');
+const key = d => 'rh-t-' + d[1];
 const lbl = {move:'Move',walk:'Walk',stretch:'Stretch',rest:'Rest'};
+
+const QS = [
+  {k:'amount',q:'How much do you want to move this December?',o:[
+    ['little','A little','I want to keep a routine going.'],
+    ['mod','Moderately','Similar to how I moved at River House in-person classes.'],
+    ['lot','A lot','I don’t want to slow down. I want to keep pushing myself.']]},
+  {k:'time',q:'When do you like to move?',o:[['am','Mornings'],['pm','Evenings'],['any','Whenever I can fit it in']]},
+  {k:'around',q:'Anything we should work around?',o:[['none','Nothing, I’m good'],['knees','Knees or joints'],['preg','Pregnant or postnatal'],['social','A busy social calendar']]},
+  {k:'help',q:'What would help you most?',o:[['walk','Walking more'],['stretch','Stretching more'],['slug','Not feeling sluggish over Christmas']]},
+  {k:'xmas',q:'Where will you be over Christmas?',o:[['home','At home'],['away','Away or travelling'],['host','Hosting']]}
+];
+let A = null; try { A = JSON.parse(store.get('rh-quiz') || 'null') } catch(e) {}
+let step = -1, draft = {};
+
+const W = [
+  {n:'Ease in',from:'2026-12-03',to:'2026-12-06',intro:'A treat from me. We’ve just finished the season, so this week is about resting and enjoying yourself.'},
+  {n:'Week 1 · Settle',from:'2026-12-07',to:'2026-12-13',intro:'Find your rhythm.'},
+  {n:'Week 2 · Steady',from:'2026-12-14',to:'2026-12-20',intro:'Parties are starting. Keep your anchors in place.'},
+  {n:'Week 3 · Soften',from:'2026-12-21',to:'2026-12-27',intro:'Christmas week. Anything you do this week is a win.'},
+  {n:'Week 4 · Ready to Awaken',from:'2026-12-28',to:'2027-01-03',intro:'Wake your body back up gently, ready for 5 January.'}
+];
+const DN = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'], MN = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const iso = d => d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0');
+
+function dayFor(d, a){
+  const s = iso(d), dow = d.getDay(), lvl = (a.around==='preg' && a.amount==='lot') ? 'mod' : a.amount;
+  const xmasAway = a.xmas==='away' && s>='2026-12-24' && s<='2026-12-27';
+  const pil = lvl==='little' ? [a.time==='am'?0:2] : lvl==='mod' ? [2,4,0] : [2,4,0,6];
+  const tw = dow===0 ? 'morning' : a.time==='am' ? 'morning' : a.time==='pm' ? 'evening' : '';
+  const vid = () => {
+    if (a.around==='knees' || a.around==='preg' || xmasAway) return 'standing';
+    if (dow===0 || a.time==='am') return 'morning';
+    return (dow===4 || dow===6) ? 'core' : 'full';
+  };
+  const brisk = lvl==='lot' || a.help==='slug';
+  const walkLen = a.help==='walk' || lvl==='lot' ? '45-minute' : '30-minute';
+  const walk = t => ['walk', t || `A ${brisk?'brisk ':''}${walkLen} walk. AirPods in with a podcast, an audiobook or music.`];
+  const extra = a.help==='stretch' ? ' Finish the day with ten minutes of the evening flow.' + L('bed') : '';
+  const move = (t, v) => ['move', (t || `${DN[dow]==='Sun'?'Sunday':DN[dow]==='Tue'?'Tuesday':DN[dow]==='Thu'?'Thursday':DN[dow]==='Sat'?'Saturday':DN[dow]} ${tw} Pilates.`.replace('  ',' ')) +
+    (!t && a.around==='social' && tw!=='morning' && s>='2026-12-11' && s<='2026-12-31' && dow!==0 ? ' Plans tonight? Do it earlier in the day.' : '') +
+    (xmasAway ? ' No mat needed.' : '') + L(v || vid())];
+
+  // special days
+  if (s==='2026-12-03') return ['stretch','Optional treat: the gentle evening flow, if you fancy it.'+L('bed')];
+  if (s==='2026-12-04') return ['rest','Rest, see your people, enjoy your evening.'];
+  if (s==='2026-12-05') return walk('A slow walk with something good in your ears.');
+  if (s==='2026-12-06') return lvl==='little' ? ['rest','Lie in. Your plan starts properly this week.'] : move('Sunday morning Pilates, if you’d like to start early.');
+  if (s==='2026-12-24' && pil.includes(4)) return a.xmas==='host' ? ['move','Christmas Eve: a short standing session this morning, before the prep takes over.'+L('standing')] : move('Christmas Eve Pilates. If you’re out tonight, do it earlier in the day.');
+  if (s==='2026-12-25') return walk(a.xmas==='away' ? 'Merry Christmas. Find a walk wherever you are, ideally after dinner.' : 'Merry Christmas. A walk after dinner, with whoever you can drag along.');
+  if (s==='2026-12-26') return a.xmas==='host' ? ['rest','Boxing Day. You hosted, so rest. No guilt.'] : (a.help==='slug' || a.xmas==='away') ? walk('Boxing Day walk to shake off yesterday.') : lvl==='lot' ? move('Boxing Day standing session to get the blood moving.','standing') : ['rest','Boxing Day. Rest, no guilt.'];
+  if (s==='2027-01-01') return ['rest','Happy New Year. Rest, water, sleep.'];
+  if (s==='2026-12-31' && pil.includes(4)) return move('New Year’s Eve. Do your Pilates before you head out to celebrate.');
+
+  if (pil.includes(dow)) return move();
+  if (dow===1) return a.help==='stretch' ? ['stretch','Start the week with a full-body stretch.'+L('stretch')] : walk();
+  if (dow===3) return a.help==='walk' ? ['stretch','A full-body stretch, then a short walk if you can.'+L('stretch')] : ['stretch','A full-body stretch, whenever suits you.'+L('stretch')];
+  if (dow===5 && lvl==='lot') return ['rest','Rest day. Recovery is part of pushing yourself.'];
+  if (dow===5) return walk(`A ${brisk?'brisk ':''}walk to or from something you were going to do anyway.`+extra);
+  if (dow===2 || dow===4) return dow===2 ? walk('A walk at lunchtime or after work. Ring someone and catch up.') : ['stretch','A gentle stretch to keep you loose.'+L('stretch')];
+  if (dow===6) return a.help==='walk' ? walk('Weekend walk somewhere you love: the river, the park, the high street.') : ['rest','Full rest. You earned it.'];
+  return ['rest','Rest day.'];
+}
+function personal(a){
+  return W.map(w => {
+    const days = [];
+    for (let d = new Date(w.from+'T12:00'); iso(d) <= w.to; d.setDate(d.getDate()+1)) {
+      const r = dayFor(d, a); days.push([DN[d.getDay()], d.getDate()+' '+MN[d.getMonth()], r[0], r[1]]);
+    }
+    return {n:w.n, dates:WEEKS[W.indexOf(w)].dates, intro:w.intro, days};
+  });
+}
+const plan = () => A ? personal(A) : WEEKS;
 let cur = 0;
-const today = new Date();
-WEEKS.forEach((w,wi) => w.days.forEach(d => {
-  const yr = d[1].includes('Jan') ? 2027 : 2026;
-  if (new Date(d[1] + ' ' + yr).toDateString() === today.toDateString()) cur = wi;
-}));
+const todayStr = (() => {const t = new Date(); return t.getDate()+' '+MN[t.getMonth()]})();
+plan().forEach((w,wi) => w.days.forEach(d => { if (d[1]===todayStr) cur = wi }));
+
+const ans = (k,v) => (QS.find(q=>q.k===k).o.find(o=>o[0]===v)||[])[1] || '';
+function renderQuiz(){
+  if (step >= 0) {
+    const q = QS[step];
+    quiz.innerHTML = `<div class="qz"><div class="qtop"><span>Question ${step+1} of ${QS.length}</span>${step>0?'<button class="qback" data-b="1">Back</button>':'<button class="qback" data-x="1">Cancel</button>'}</div>
+      <div class="qbar"><i style="width:${(step)/QS.length*100}%"></i></div>
+      <h3>${q.q}</h3><div class="opts">${q.o.map(o=>`<button class="opt" data-v="${o[0]}">${o[1]}${o[2]?`<small>${o[2]}</small>`:''}</button>`).join('')}</div></div>`;
+  } else if (A) {
+    quiz.innerHTML = `<div class="qz done"><div><span class="qlabel">Your plan</span><p class="chips">${[ans('amount',A.amount),ans('time',A.time),A.around!=='none'?ans('around',A.around):'',ans('help',A.help),ans('xmas',A.xmas)].filter(Boolean).map(c=>`<span>${c}</span>`).join('')}</p></div>
+      <div class="qact"><button class="btn ghost" data-s="1">Redo questions</button><button class="linkbtn" data-r="1">Use the standard plan</button></div>
+      ${A.around==='preg'?'<p class="pnote">Please check with your GP or midwife before starting, and message me so I can tailor your sessions. I’ve kept your plan to standing sessions and nothing too intense.</p>':''}</div>`;
+  } else {
+    quiz.innerHTML = `<div class="qz intro"><div><h3>Make it yours</h3><p>Answer 5 quick questions and I’ll build a December plan around you.</p></div><button class="btn" data-s="1">Start (1 minute)</button></div>`;
+  }
+}
+quiz.addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  if (b.dataset.s) { step = 0; draft = {}; }
+  else if (b.dataset.x) { step = -1; }
+  else if (b.dataset.b) { step--; }
+  else if (b.dataset.r) { A = null; store.set('rh-quiz',''); render(); }
+  else if (b.dataset.v) { draft[QS[step].k] = b.dataset.v; step++;
+    if (step >= QS.length) { A = draft; step = -1; store.set('rh-quiz', JSON.stringify(A)); render(); quiz.scrollIntoView({behavior:'smooth',block:'start'}); } }
+  renderQuiz();
+});
+
 function render(){
-  tabs.innerHTML = WEEKS.map((w,i) => `<button class="tab" role="tab" aria-selected="${i===cur}" data-i="${i}">${w.n}<small>${w.dates}</small></button>`).join('');
-  const w = WEEKS[cur];
-  const done = w.days.filter((d,i) => store.get(key(cur,i)) === '1').length;
+  const P = plan(); if (cur >= P.length) cur = 0;
+  renderQuiz();
+  tabs.innerHTML = P.map((w,i) => `<button class="tab" role="tab" aria-selected="${i===cur}" data-i="${i}">${w.n}<small>${w.dates}</small></button>`).join('');
+  const w = P[cur];
+  const done = w.days.filter(d => store.get(key(d)) === '1').length;
   week.innerHTML = `<div class="weekhead"><div><h3>${w.n}</h3><p class="muted">${w.intro}</p></div><span class="prog">${done} of ${w.days.length} done</span></div>
-  <div class="days">${w.days.map((d,i) => `<div class="day ${store.get(key(cur,i))==='1'?'done':''}" tabindex="0" role="checkbox" aria-checked="${store.get(key(cur,i))==='1'}" data-i="${i}">
-    <div class="dt">${d[0]}<small>${d[1]}</small></div><span class="tag ${d[2]}">${lbl[d[2]]}</span><div class="what">${d[3]}</div><span class="tick"><svg><use href="#i-tick"/></svg></span></div>`).join('')}</div>`;
+  <div class="days">${w.days.map((d,i) => `<div class="day ${store.get(key(d))==='1'?'done':''}${d[1]===todayStr?' today':''}" tabindex="0" role="checkbox" aria-checked="${store.get(key(d))==='1'}" data-i="${i}">
+    <div class="dt">${d[0]}<small>${d[1]===todayStr?'Today':d[1]}</small></div><span class="tag ${d[2]}">${lbl[d[2]]}</span><div class="what">${d[3]}</div><span class="tick"><svg><use href="#i-tick"/></svg></span></div>`).join('')}</div>`;
 }
 tabs.addEventListener('click', e => {const b = e.target.closest('.tab'); if (b){cur = +b.dataset.i; render()}});
-const toggle = el => {const k = key(cur, el.dataset.i); store.set(k, store.get(k)==='1' ? '0' : '1'); render()};
+const toggle = el => {const d = plan()[cur].days[+el.dataset.i]; const k = key(d); store.set(k, store.get(k)==='1' ? '0' : '1'); render()};
 week.addEventListener('click', e => {if (e.target.closest('a')) return; const d = e.target.closest('.day'); if (d) toggle(d)});
 week.addEventListener('keydown', e => {const d = e.target.closest('.day'); if (d && (e.key===' '||e.key==='Enter')){e.preventDefault(); toggle(d)}});
 
