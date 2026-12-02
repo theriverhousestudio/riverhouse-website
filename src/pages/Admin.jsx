@@ -137,6 +137,8 @@ export default function Admin() {
   const [classes, setClasses] = useState([])
   const [bookings, setBookings] = useState([])
   const [siteImages, setSiteImages] = useState([])
+  const [checkins, setCheckins] = useState([])
+  const [checkinWeek, setCheckinWeek] = useState('all')
   const [showForm, setShowForm] = useState(false)
   const [editingClass, setEditingClass] = useState(null)
 
@@ -153,6 +155,16 @@ export default function Admin() {
     setBookings(data || [])
   }
 
+  const fetchCheckins = async () => {
+    const { data } = await supabase.from('checkins').select('*').order('created_at', { ascending: false })
+    setCheckins(data || [])
+  }
+
+  const deleteCheckin = async (id) => {
+    await supabase.from('checkins').delete().eq('id', id)
+    fetchCheckins()
+  }
+
   const fetchSiteImages = async () => {
     const { data } = await supabase.from('site_images').select('*').order('key')
     setSiteImages(data || [])
@@ -162,6 +174,7 @@ export default function Admin() {
     fetchClasses()
     fetchBookings()
     fetchSiteImages()
+    fetchCheckins()
   }, [])
 
   const deleteClass = async (id) => {
@@ -195,7 +208,7 @@ export default function Admin() {
           </motion.div>
 
           {/* Tabs */}
-          <div className="flex gap-4 mb-8">
+          <div className="flex flex-wrap gap-4 mb-8">
             <button
               onClick={() => setTab('classes')}
               className={`px-6 py-3 rounded-full text-sm font-medium transition-colors ${
@@ -211,6 +224,14 @@ export default function Admin() {
               }`}
             >
               Bookings ({bookings.length})
+            </button>
+            <button
+              onClick={() => setTab('checkins')}
+              className={`px-6 py-3 rounded-full text-sm font-medium transition-colors ${
+                tab === 'checkins' ? 'bg-brown-500 text-brown-50' : 'bg-brown-800 text-brown-200 hover:bg-brown-700'
+              }`}
+            >
+              Check-ins ({checkins.length})
             </button>
             <button
               onClick={() => setTab('images')}
@@ -304,6 +325,46 @@ export default function Admin() {
                   </div>
                 </div>
               ))}
+            </div>
+          )}
+
+          {/* Check-ins Tab */}
+          {tab === 'checkins' && (
+            <div>
+              <div className="flex flex-wrap items-center gap-2 mb-6">
+                {['all', ...Array.from(new Set(checkins.map((c) => c.week)))].map((w) => (
+                  <button
+                    key={w}
+                    onClick={() => setCheckinWeek(w)}
+                    className={`px-4 py-2 rounded-full text-sm transition-colors ${
+                      checkinWeek === w ? 'bg-brown-500 text-brown-50' : 'bg-brown-800 text-brown-200 hover:bg-brown-700'
+                    }`}
+                  >
+                    {w === 'all' ? 'All weeks' : w}
+                  </button>
+                ))}
+              </div>
+              <div className="grid gap-4">
+                {checkins.length === 0 && (
+                  <p className="text-brown-300 text-center py-12">No check-ins yet. They appear here when members save their Sunday check-in.</p>
+                )}
+                {checkins.filter((c) => checkinWeek === 'all' || c.week === checkinWeek).map((c) => (
+                  <div key={c.id} className="bg-brown-800 rounded-xl p-6 border border-brown-700">
+                    <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-3">
+                      <div className="min-w-0">
+                        <h3 className="text-brown-50 font-medium text-lg">{c.name}</h3>
+                        <p className="text-brown-300 text-sm">{c.week}{c.feel ? ` · Felt ${c.feel.toLowerCase()}` : ''}</p>
+                        {c.did && <p className="text-brown-100 text-sm mt-3"><span className="text-brown-300">Did: </span>{c.did}</p>}
+                        {c.proud && <p className="text-brown-100 text-sm mt-1"><span className="text-brown-300">Proud of: </span>{c.proud}</p>}
+                      </div>
+                      <div className="flex items-center gap-3 shrink-0">
+                        <span className="text-brown-400 text-xs">{new Date(c.created_at).toLocaleString('en-GB', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })}</span>
+                        <button onClick={() => deleteCheckin(c.id)} className="text-red-400 text-sm font-medium hover:underline">Delete</button>
+                      </div>
+                    </div>
+                  </div>
+                ))}
+              </div>
             </div>
           )}
 

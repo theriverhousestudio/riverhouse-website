@@ -164,7 +164,10 @@ nav.scroll a:hover{color:var(--ink);background:var(--card)}
 .offer p{font-size:16.5px;margin:0}
 .offer.feat{background:var(--wine2);border-color:var(--wine2)}
 
-.ci{display:grid;gap:8px;margin-top:22px}
+.ci{display:grid;gap:8px;margin-top:10px}
+.jname{display:flex;flex-direction:column;gap:6px;margin-top:22px;background:rgba(26,17,13,.6);border:1px solid var(--line);border-radius:8px;padding:16px 18px}
+.jname input{width:100%;font:inherit;font-size:16px;color:var(--ink);background:rgba(26,17,13,.6);border:1px solid var(--line);border-radius:6px;padding:12px 14px;min-height:48px}
+.jname label{font-size:16px;color:var(--soft)}
 .jw{background:rgba(26,17,13,.6);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid var(--line);border-radius:8px}
 .jw[open]{border-color:var(--rose)}
 .jw summary{list-style:none;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px 18px;cursor:pointer;min-height:60px}
@@ -354,9 +357,10 @@ window.__rhErr=[];window.addEventListener('error',function(e){try{window.__rhErr
   <div class="film"><img src="bridge.jpg" alt=""></div>
   <div class="wrap over" style="width:100%">
     <h2>Sunday check-in</h2>
-    <p>Every Sunday, take five minutes to look back on your week. Open the week, note what you did, how you felt and what you're proud of. It's for you, not me: a little bank of your December to look back on in 2027.</p>
+    <p>Every Sunday, take five minutes to look back on your week. Open the week, note what you did, how you felt and what you're proud of. It's a little bank of your December to look back on in 2027, and it lets me cheer you on from afar.</p>
+    <div class="offer jname"><label for="jn">Your name</label><input id="jn" type="text" autocomplete="name" placeholder="So I know it's you"></div>
     <div class="ci" id="jlist"></div>
-    <div class="jact" style="margin-top:12px"><button class="btn ghost" type="button" id="jcopy" hidden>Copy all to my notes</button><span class="muted small">Saved privately on this phone. Only you can see it.</span></div>
+    <div class="jact" style="margin-top:12px"><button class="btn ghost" type="button" id="jcopy" hidden>Copy all to my notes</button><span class="muted small">Saved on this phone and shared with Kimmy only.</span></div>
 
     <form class="offer msg" id="mform" autocomplete="on">
       <h3>Need me?</h3>
@@ -623,13 +627,24 @@ function jrender(open){
   document.getElementById('jcopy').hidden = !Object.keys(J).length;
 }
 jlist.addEventListener('click', e => { const b = e.target.closest('.feels button'); if (!b) return; const on = b.getAttribute('aria-checked') === 'true'; b.parentElement.querySelectorAll('button').forEach(x => x.setAttribute('aria-checked','false')); b.setAttribute('aria-checked', String(!on)) });
+const SB = 'https://nmcoslvgusbrwltdgpta.supabase.co', SBK = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im5tY29zbHZndXNicndsdGRncHRhIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODk1NTMwODcsImV4cCI6MjEwNTEyOTA4N30.KqjfB2vekdbpw2acoYgrsWte6P_j14Rq_c4c7ZtOxUc';
+const jn = document.getElementById('jn'); jn.value = store.get('rh-name') || '';
+jn.addEventListener('change', () => store.set('rh-name', jn.value.trim()));
+const sendCheckin = (row) => fetch(SB + '/rest/v1/checkins', {method:'POST', headers:{'apikey':SBK,'Authorization':'Bearer '+SBK,'Content-Type':'application/json','Prefer':'return=minimal'}, body: JSON.stringify(row)}).then(r => r.ok);
 jlist.addEventListener('submit', e => {
   e.preventDefault(); const f = e.target, i = f.dataset.i;
+  const name = jn.value.trim();
+  if (!name) { f.querySelector('[role=status]').textContent = 'Add your name at the top first'; jn.focus(); return }
+  store.set('rh-name', name);
   const fb = f.querySelector('.feels [aria-checked="true"]');
   const entry = {did: f.did.value.trim(), win: f.win.value.trim(), feel: fb ? fb.dataset.f : ''};
   if (!entry.did && !entry.win && !entry.feel) { f.querySelector('[role=status]').textContent = 'Add something first'; return }
   J[i] = entry; store.set('rh-journal', JSON.stringify(J)); jrender(i);
-  jlist.querySelector(`form[data-i="${i}"] [role=status]`).textContent = 'Saved. See you next Sunday.';
+  const st = () => jlist.querySelector(`form[data-i="${i}"] [role=status]`);
+  st().textContent = 'Saving...';
+  sendCheckin({name, week: WEEKS[i].n, did: entry.did.slice(0,2000), feel: entry.feel, proud: entry.win.slice(0,500)})
+    .then(ok => { st().textContent = ok ? 'Saved and sent to Kimmy. See you next Sunday.' : 'Saved on your phone. Couldn\u2019t reach Kimmy just now, try saving again later.' })
+    .catch(() => { st().textContent = 'Saved on your phone. Couldn\u2019t reach Kimmy just now, try saving again later.' });
 });
 document.getElementById('jcopy').addEventListener('click', async () => {
   const txt = 'My River House December\n\n' + Object.keys(J).sort((a,b)=>a-b).map(k => { const e = J[k]; return [WEEKS[k].n, e.feel && 'Felt: ' + e.feel, e.did && 'Did: ' + e.did, e.win && 'Proud of: ' + e.win].filter(Boolean).join('\n') }).join('\n\n');
