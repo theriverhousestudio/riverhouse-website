@@ -229,6 +229,9 @@ footer img{width:64px;height:64px;display:block;margin:0 auto 12px}
 }
 @media (prefers-reduced-motion:reduce){.film video{display:none}.film{background:center/cover}}
 </style>
+<script>
+window.__rhErr=[];window.addEventListener('error',function(e){try{window.__rhErr.push((e.message||'error')+' @'+(e.lineno||'?'));var b=document.getElementById('rherr');if(!b){b=document.createElement('div');b.id='rherr';b.style.cssText='position:fixed;left:8px;right:8px;top:8px;z-index:99;background:#5C1A25;color:#EFE4D6;font:14px/1.4 system-ui,sans-serif;padding:10px 12px;border-radius:8px';document.body.appendChild(b)}b.textContent='Something didn\u2019t load. Please screenshot this for Kimmy: '+window.__rhErr.join(' | ')+' | '+navigator.userAgent}catch(x){}});
+</script>
 </head>
 <body class="locked">
 
@@ -541,7 +544,8 @@ function dayFor(d, a){
 function personal(a){
   return W.map(w => {
     const days = [];
-    for (let d = new Date(w.from+'T12:00'); iso(d) <= w.to; d.setDate(d.getDate()+1)) {
+    const fp = w.from.split('-').map(Number);
+    for (let d = new Date(fp[0], fp[1]-1, fp[2], 12); iso(d) <= w.to; d.setDate(d.getDate()+1)) {
       const r = dayFor(d, a); days.push([DN[d.getDay()], d.getDate()+' '+MN[d.getMonth()], r[0], r[1]]);
     }
     return {n:w.n, dates:WEEKS[W.indexOf(w)].dates, intro:w.intro, days};
