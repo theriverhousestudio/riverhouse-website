@@ -1,46 +1,63 @@
 @import "tailwindcss";
 
+/* River House look (Dec 2026): deep brown + burgundy, cream type, DM Serif,
+   film grain — matches the members' December guide. Always dark. */
 @theme {
-  --font-sans: 'EB Garamond', serif;
-  --color-brown-50: #faf8f6;
-  --color-brown-100: #f0e6de;
-  --color-brown-200: #ddc3b0;
-  --color-brown-300: #c49f86;
-  --color-brown-400: #a8785e;
-  --color-brown-500: #8a5f48;
-  --color-brown-600: #6c4a38;
-  --color-brown-700: #533829;
-  --color-brown-800: #3c281c;
-  --color-brown-900: #2e2015;
+  --font-sans: 'Advercase', 'DM Serif Text', Georgia, serif;
+  --font-display: 'Advercase', 'DM Serif Display', Georgia, serif;
+  --font-weight-medium: 400;
+  --font-weight-semibold: 400;
+  --font-weight-bold: 400;
+  --color-brown-50: #efe4d6;
+  --color-brown-100: #e8ded1;
+  --color-brown-200: #cdbba8;
+  --color-brown-300: #bca997;
+  --color-brown-400: #9c8774;
+  --color-brown-500: #6b1f2c;
+  --color-brown-600: #5c1a25;
+  --color-brown-700: #3e1219;
+  --color-brown-800: #24170f;
+  --color-brown-900: #1a110d;
 }
 
 html {
   scroll-behavior: smooth;
-  font-size: 115%;
+  font-size: 106%;
   color-scheme: dark;
-}
-
-/* Light mode: mirrors the brown color scale (50 with 900, 100 with 800, etc.)
-   so every bg-brown and text-brown class site-wide inverts automatically —
-   no per-page changes needed. Set by ThemeManager based on local time of day.
-   The hero video section deliberately does not use these tokens (it composites
-   text over real video footage, so it stays a fixed dark treatment always). */
-:root[data-theme="light"] {
-  color-scheme: light;
-  --color-brown-50: #2e2015;
-  --color-brown-100: #3c281c;
-  --color-brown-200: #533829;
-  --color-brown-300: #6c4a38;
-  --color-brown-400: #8a5f48;
-  --color-brown-500: #a8785e;
-  --color-brown-600: #c49f86;
-  --color-brown-700: #ddc3b0;
-  --color-brown-800: #f0e6de;
-  --color-brown-900: #faf8f6;
 }
 
 body {
   font-family: var(--font-sans);
   color: var(--color-brown-50);
   background: var(--color-brown-900);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3 {
+  font-family: var(--font-display);
+  letter-spacing: -0.015em;
+}
+
+/* Film grain over everything */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 60;
+  opacity: 0.14;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Studio photo strip on the homepage */
+.photo-strip { scroll-snap-type: x mandatory; scrollbar-width: none; }
+.photo-strip::-webkit-scrollbar { display: none; }
+.photo-strip > * { scroll-snap-align: start; }
+
+.photo-cut {
+  background: url(/studio/plank2.jpg) center 60% / cover;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
 }

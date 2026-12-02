@@ -27,7 +27,7 @@ export default function Footer() {
           <div className="flex flex-col gap-2 text-sm">
             <a href="mailto:hello.riverhousestudio@gmail.com" className="hover:text-brown-50 transition-colors w-fit">hello.riverhousestudio@gmail.com</a>
             <p>Barking Riverside</p>
-            <p>Tue & Thu: 6:30pm - 8:30pm</p>
+            <p>Tue & Thu evenings · Sun mornings</p>
           </div>
         </div>
       </div>

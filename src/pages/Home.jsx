@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef } from 'react'
+import { useState, useEffect } from 'react'
 import { motion } from 'framer-motion'
 import AnimatedSection from '../components/AnimatedSection'
 import { supabase } from '../lib/supabase'
@@ -16,6 +16,15 @@ const testimonials = [
   { name: 'Lillian J.', pronouns: 'she/her', text: 'I came for the pilates, stayed for the community. This studio is my second home.' },
 ]
 
+const studioPhotos = [
+  { src: '/studio/kimmy.jpg', alt: 'Kimmy adjusting a member during class' },
+  { src: '/studio/plank2.jpg', alt: 'A member holding a plank in warm light' },
+  { src: '/studio/bridge.jpg', alt: 'A member in a bridge on her mat' },
+  { src: '/studio/class.jpg', alt: 'A River House class with Pilates balls' },
+  { src: '/studio/legs.jpg', alt: 'Members mid-class with legs raised' },
+  { src: '/studio/plank.jpg', alt: 'A member in a plank in purple light' },
+]
+
 const stagger = {
   hidden: {},
   show: { transition: { staggerChildren: 0.15 } },
@@ -28,28 +37,11 @@ const fadeUp = {
 
 export default function Home() {
   const [classes, setClasses] = useState([])
-  const [heroImages, setHeroImages] = useState({ 'hero-1': null, 'hero-2': null, 'hero-video': null })
-  const videoRef = useRef(null)
-
-  useEffect(() => {
-    if (videoRef.current) videoRef.current.playbackRate = 0.5
-  }, [])
-
   useEffect(() => {
     supabase.from('classes').select('*').eq('active', true).order('id').then(({ data }) => {
       setClasses(data || [])
     })
-    supabase.from('site_images').select('*').in('key', ['hero-1', 'hero-2', 'hero-video']).then(({ data }) => {
-      if (data) {
-        const map = {}
-        data.forEach((img) => { map[img.key] = img })
-        setHeroImages(map)
-      }
-    })
   }, [])
-
-  // Falls back to the bundled default video until an admin uploads one via Site Images
-  const heroVideoUrl = heroImages['hero-video']?.image_url || '/hero-video.mp4'
 
   return (
     <motion.div
@@ -58,138 +50,74 @@ export default function Home() {
       exit={{ opacity: 0 }}
       transition={{ duration: 0.4 }}
     >
-      {/* Hero */}
-      <section className={`relative min-h-screen flex items-center justify-center overflow-hidden ${heroVideoUrl ? 'bg-[#2A211B]' : 'bg-gradient-to-br from-brown-800 via-brown-900 to-brown-900'}`}>
-        {heroVideoUrl ? (
-          <>
-            <video
-              ref={videoRef}
-              src={heroVideoUrl}
-              className="absolute inset-0 w-full h-full object-cover opacity-55"
-              style={{ filter: 'saturate(0.7) contrast(0.95)' }}
-              autoPlay
-              muted
-              loop
-              playsInline
-            />
-            {/* Scrim so hero text stays legible over any video content */}
-            <div className="absolute inset-0 bg-gradient-to-b from-black/30 via-black/10 to-black/50" />
-          </>
-        ) : (
-          <>
-            {/* Decorative circles (shown until a hero video is uploaded via Admin) */}
-            <motion.div
-              animate={{ scale: [1, 1.15, 1], rotate: [0, 180, 360] }}
-              transition={{ duration: 18, repeat: Infinity, ease: 'linear' }}
-              className="absolute top-16 right-16 w-80 h-80 rounded-full border-2 border-brown-500/40"
-            />
-            <motion.div
-              animate={{ scale: [1, 1.2, 1] }}
-              transition={{ duration: 8, repeat: Infinity, ease: 'easeInOut' }}
-              className="absolute bottom-24 left-10 w-56 h-56 rounded-full bg-brown-700/40"
-            />
-            <motion.div
-              animate={{ y: [0, -20, 0], x: [0, 10, 0] }}
-              transition={{ duration: 12, repeat: Infinity, ease: 'easeInOut' }}
-              className="absolute top-40 left-1/4 w-32 h-32 rounded-full border border-brown-500/30"
-            />
-            <motion.div
-              animate={{ scale: [1, 1.3, 1], opacity: [0.2, 0.4, 0.2] }}
-              transition={{ duration: 10, repeat: Infinity, ease: 'easeInOut' }}
-              className="absolute bottom-48 right-1/4 w-24 h-24 rounded-full bg-brown-600/30"
-            />
-          </>
-        )}
+      {/* Hero: the River House film, playing clear and on loop */}
+      <section className="relative min-h-[100svh] flex items-end overflow-hidden bg-brown-900">
+        <video
+          src="/studio/hero-ad.mp4"
+          poster="/studio/hero-ad.jpg"
+          className="absolute inset-0 w-full h-full object-cover"
+          autoPlay
+          muted
+          loop
+          playsInline
+        />
+        {/* Light fade at the bottom only, so the words stay readable and the film stays clear */}
+        <div className="absolute inset-x-0 bottom-0 h-2/3 bg-gradient-to-t from-brown-900/85 via-brown-900/30 to-transparent" />
 
-        <div className="relative z-10 text-center px-6 max-w-4xl pt-24">
+        <div className="relative z-10 w-full max-w-6xl mx-auto px-6 pb-16 md:pb-24">
           <motion.p
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.3, duration: 0.6 }}
-            className="text-[#ddc3b0] text-sm font-medium uppercase tracking-[0.2em] mb-6"
+            className="text-brown-100 text-base mb-4"
           >
-            Welcome to The River House studio
+            The River House Studio · Barking Riverside
           </motion.p>
           <motion.h1
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.5, duration: 0.8, ease: 'easeOut' }}
-            className="font-sans text-[54px] md:text-[64px] font-semibold leading-tight mb-6 text-[#faf8f6]"
+            className="text-[52px] md:text-[88px] leading-[0.95] mb-6 text-brown-50"
           >
-            Strength.
-            <br />
-            Confidence.
+            Strength. Confidence.
             <br />
             Connection.
           </motion.h1>
-          <motion.p
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ delay: 0.8, duration: 0.6 }}
-            className="text-lg md:text-xl max-w-[640px] mx-auto mb-20 leading-loose text-[#f0e6de]"
-          >
-            Barking Riverside's first Pilates &amp; yoga studio.
-          </motion.p>
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 1, duration: 0.6 }}
-            className="flex justify-center"
+            transition={{ delay: 0.8, duration: 0.6 }}
+            className="flex flex-wrap items-center gap-x-6 gap-y-4"
           >
             <a
               href={BOOKING_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-block px-8 py-4 rounded-full text-sm font-medium uppercase tracking-wider transition-colors duration-300 bg-[#f0e6de] text-[#2e2015] hover:bg-[#faf8f6]"
+              className="inline-block px-8 py-4 rounded-full text-base bg-brown-50 text-brown-900 hover:bg-brown-100 transition-colors duration-300"
             >
-              Book a Class
+              Book a class
             </a>
+            <p className="text-brown-100 text-lg">Barking Riverside&apos;s first Pilates &amp; yoga studio.</p>
           </motion.div>
-
-          {/* Two Images below CTA — only when no hero video is set and at least one image is uploaded */}
-          {!heroVideoUrl && (heroImages['hero-1']?.image_url || heroImages['hero-2']?.image_url) && (
-            <div className="flex gap-5 justify-center mt-14">
-              {['hero-1', 'hero-2'].map((key, i) => {
-                const img = heroImages[key]
-                if (!img?.image_url) return null
-                return (
-                  <motion.div
-                    key={key}
-                    initial={{ opacity: 0, y: 30 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ delay: 1.1 + i * 0.15, duration: 0.7, ease: 'easeOut' }}
-                    className={`w-44 sm:w-56 md:w-64 ${i === 0 ? 'mt-8' : ''}`}
-                  >
-                    <img
-                      src={img.image_url}
-                      alt={img.alt_text || 'Pilates'}
-                      className="w-full h-56 sm:h-72 md:h-80 object-cover rounded-3xl shadow-lg"
-                    />
-                  </motion.div>
-                )
-              })}
-            </div>
-          )}
         </div>
+      </section>
 
-        {/* Scroll indicator */}
-        <motion.div
-          animate={{ y: [0, 10, 0] }}
-          transition={{ duration: 2, repeat: Infinity }}
-          className="absolute bottom-10 left-1/2 -translate-x-1/2"
-        >
-          <div className="w-6 h-10 border-2 border-[#c49f86] rounded-full flex items-start justify-center pt-2">
-            <div className="w-1.5 h-1.5 bg-[#c49f86] rounded-full" />
-          </div>
-        </motion.div>
+      {/* Statement */}
+      <section className="bg-[#e8ded1] text-[#2b1a12] text-center px-6 py-24 md:py-36">
+        <AnimatedSection>
+          <p className="photo-cut font-display text-[72px] sm:text-[120px] md:text-[190px] leading-[0.9]">Move with intention.</p>
+          <p className="mt-6 text-lg text-[#5b4335] max-w-xl mx-auto">
+            Small classes, real community, and a studio that feels like yours.
+          </p>
+        </AnimatedSection>
       </section>
 
       {/* Classes */}
       <section className="py-24 px-6 bg-brown-900">
         <div className="max-w-6xl mx-auto">
           <AnimatedSection className="text-center mb-16">
-            <p className="text-brown-300 text-sm font-medium uppercase tracking-[0.2em] mb-3">Our Classes</p>
-            <h2 className="font-sans text-4xl md:text-5xl text-brown-50 font-semibold">Move With Intention</h2>
+            <p className="text-brown-300 text-sm font-medium uppercase tracking-[0.2em] mb-3">Move with intention</p>
+            <h2 className="font-sans text-4xl md:text-5xl text-brown-50 font-semibold">Our classes</h2>
           </AnimatedSection>
 
           <motion.div
@@ -216,6 +144,21 @@ export default function Home() {
               </motion.div>
             ))}
           </motion.div>
+        </div>
+      </section>
+
+      {/* Inside the studio */}
+      <section className="py-24 bg-brown-900">
+        <div className="max-w-6xl mx-auto px-6 mb-10 flex flex-wrap items-end justify-between gap-4">
+          <h2 className="text-4xl md:text-6xl text-brown-50">Inside the studio.</h2>
+          <p className="text-brown-300 max-w-sm">Warm wood, low light and good people. This is what a River House class feels like.</p>
+        </div>
+        <div className="photo-strip flex gap-4 overflow-x-auto px-6 pb-2">
+          {studioPhotos.map((ph) => (
+            <figure key={ph.src} className="flex-none w-[78vw] sm:w-[46vw] md:w-[30vw] aspect-[4/5] rounded-md overflow-hidden m-0">
+              <img src={ph.src} alt={ph.alt} loading="lazy" className="w-full h-full object-cover" />
+            </figure>
+          ))}
         </div>
       </section>
 
@@ -256,7 +199,7 @@ export default function Home() {
       <section className="py-24 px-6 bg-brown-900">
         <div className="max-w-6xl mx-auto">
           <AnimatedSection className="text-center mb-16">
-            <p className="text-[#AD8CC0] text-sm font-medium uppercase tracking-[0.2em] mb-3">Testimonials</p>
+            <p className="text-brown-300 text-sm font-medium uppercase tracking-[0.2em] mb-3">Testimonials</p>
             <h2 className="font-sans text-4xl md:text-5xl text-brown-50 font-semibold">Words From Our Community</h2>
           </AnimatedSection>
 
