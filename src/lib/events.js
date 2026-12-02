@@ -40,7 +40,7 @@ export const events = [
     time: '11:00am - 3:00pm',
     venue: 'The Wilds, Barking Riverside',
     description: "We moved, paused, played and connected. We started on the mat, took it to the court, then slowed down with guided mindfulness before gathering for a grazing lunch and good conversation. A beautiful day out, spent in the company of like-minded women, in partnership with theCOLLECTIVE.",
-    images: ['/events/pilates-padel-1.jpg', '/events/pilates-padel-2.jpg'],
+    images: ['/events/pilates-padel-court.jpg', '/events/pilates-padel-1.jpg', '/events/pilates-padel-2.jpg'],
   },
   {
     id: 'sound-meditation-jamie-jean-burns',
