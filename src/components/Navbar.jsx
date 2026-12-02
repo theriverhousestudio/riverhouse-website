@@ -59,7 +59,7 @@ export default function Navbar() {
             </Link>
           ))}
           <a
-            href="/december"
+            href="/december/"
             className="text-sm font-medium tracking-wide uppercase transition-colors duration-200 text-brown-100 hover:text-brown-50"
           >
             Members
@@ -125,7 +125,7 @@ export default function Navbar() {
               </Link>
             ))}
             <a
-              href="/december"
+              href="/december/"
               className="text-sm font-medium tracking-wide uppercase text-brown-100"
             >
               Members

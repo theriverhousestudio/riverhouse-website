@@ -1,6 +1,8 @@
 {
+  "redirects": [
+    { "source": "/december", "destination": "/december/", "permanent": false }
+  ],
   "rewrites": [
-    { "source": "/december", "destination": "/december/index.html" },
     { "source": "/december/", "destination": "/december/index.html" },
     { "source": "/(.*)", "destination": "/index.html" }
   ]

@@ -18,7 +18,7 @@ export default function Footer() {
             <Link to="/about" className="text-sm hover:text-brown-50 transition-colors">About</Link>
             <Link to="/events" className="text-sm hover:text-brown-50 transition-colors">Events</Link>
             <Link to="/faq" className="text-sm hover:text-brown-50 transition-colors">FAQ</Link>
-            <a href="/december" className="text-sm hover:text-brown-50 transition-colors">Members’ December Guide</a>
+            <a href="/december/" className="text-sm hover:text-brown-50 transition-colors">Members’ December Guide</a>
             <a href={BOOKING_URL} target="_blank" rel="noopener noreferrer" className="text-sm hover:text-brown-50 transition-colors">Book a Class</a>
           </div>
         </div>
