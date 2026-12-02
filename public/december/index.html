@@ -346,19 +346,15 @@ window.__rhErr=[];window.addEventListener('error',function(e){try{window.__rhErr
     <p>Every Sunday, take five minutes to look back on your week. Open the week, note what you did, how you felt and what you're proud of. It's a little bank of your December to look back on in 2027, and it lets me cheer you on from afar.</p>
     <div class="offer jname"><label for="jn">Your name</label><input id="jn" type="text" autocomplete="name" placeholder="So I know it's you"></div>
     <div class="ci" id="jlist"></div>
-    <div class="jact" style="margin-top:12px"><button class="btn ghost" type="button" id="jcopy" hidden>Copy all to my notes</button><span class="muted small">Saved on this phone and shared with Kimmy only.</span></div>
+
 
     <form class="offer msg" id="mform" autocomplete="on">
       <h3>Need me?</h3>
-      <p>Want a 1-1 call to talk through your plan, or would you join an online class? Send me a message and it'll come straight to my inbox.</p>
-      <div class="mrow">
-        <div><label for="mname">Your name</label><input id="mname" type="text" autocomplete="name" required></div>
-        <div><label for="mtype">I'd like</label><select id="mtype"><option>A 1-1 call with Kimmy</option><option>An online class</option><option>Something else</option></select></div>
-      </div>
-      <label for="mtext">Your message</label>
-      <textarea id="mtext" rows="3" placeholder="When suits you, what you'd like to talk about..."></textarea>
+      <p>Fancy a 1-1 or an online class? Drop me a message.</p>
+      <label for="mname">Your name</label><input id="mname" type="text" autocomplete="name" required>
+      <label for="mtext">What can I help with?</label>
+      <textarea id="mtext" rows="3" placeholder="A 1-1 call, an online class..."></textarea>
       <div class="jact"><button class="btn" type="submit">Send to Kimmy</button></div>
-      <p class="muted small" style="margin:0">This opens your email with the message ready to send to hello.riverhousestudio@gmail.com.</p>
     </form>
   </div>
 </section>
@@ -589,7 +585,6 @@ function jrender(open){
         <input id="jw${i}" name="win" type="text" value="${esc(e.win||'')}" placeholder="I went for a walk even though it was raining">
         <div class="jact"><button class="btn" type="submit">Save</button><span class="muted small" role="status"></span></div>
       </form></details>` }).join('');
-  document.getElementById('jcopy').hidden = !Object.keys(J).length;
 }
 jlist.addEventListener('click', e => { const b = e.target.closest('.feels button'); if (!b) return; const on = b.getAttribute('aria-checked') === 'true'; b.parentElement.querySelectorAll('button').forEach(x => x.setAttribute('aria-checked','false')); b.setAttribute('aria-checked', String(!on)) });
 const SB = 'https://nmcoslvgusbrwltdgpta.supabase.co', SBK = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im5tY29zbHZndXNicndsdGRncHRhIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODk1NTMwODcsImV4cCI6MjEwNTEyOTA4N30.KqjfB2vekdbpw2acoYgrsWte6P_j14Rq_c4c7ZtOxUc';
@@ -608,21 +603,17 @@ jlist.addEventListener('submit', e => {
   const st = () => jlist.querySelector(`form[data-i="${i}"] [role=status]`);
   st().textContent = 'Saving...';
   sendCheckin({name, week: WEEKS[i].n, did: entry.did.slice(0,2000), feel: entry.feel, proud: entry.win.slice(0,500)})
-    .then(ok => { st().textContent = ok ? 'Saved and sent to Kimmy. See you next Sunday.' : 'Saved on your phone. Couldn\u2019t reach Kimmy just now, try saving again later.' })
-    .catch(() => { st().textContent = 'Saved on your phone. Couldn\u2019t reach Kimmy just now, try saving again later.' });
+    .then(ok => { st().textContent = ok ? 'Saved and sent to Kimmy. See you next Sunday.' : 'Saved here, but couldn\u2019t reach Kimmy just now, try saving again later.' })
+    .catch(() => { st().textContent = 'Saved here, but couldn\u2019t reach Kimmy just now, try saving again later.' });
 });
-document.getElementById('jcopy').addEventListener('click', async () => {
-  const txt = 'My River House December\n\n' + Object.keys(J).sort((a,b)=>a-b).map(k => { const e = J[k]; return [WEEKS[k].n, e.feel && 'Felt: ' + e.feel, e.did && 'Did: ' + e.did, e.win && 'Proud of: ' + e.win].filter(Boolean).join('\n') }).join('\n\n');
-  const b = document.getElementById('jcopy');
-  try { await navigator.clipboard.writeText(txt); b.textContent = 'Copied. Paste it into your notes.' } catch(err) { b.textContent = 'Couldn’t copy on this phone' }
-});
+
 jrender(typeof cur === 'number' ? cur : 0);
 
 document.getElementById('mform').addEventListener('submit', e => {
   e.preventDefault();
-  const n = document.getElementById('mname').value.trim(), t = document.getElementById('mtype').value, m = document.getElementById('mtext').value.trim();
-  const subject = 'December guide: ' + t + (n ? ' (' + n + ')' : '');
-  const body = 'Hi Kimmy,\n\n' + t + '.\n\n' + (m ? m + '\n\n' : '') + (n || '');
+  const n = document.getElementById('mname').value.trim(), m = document.getElementById('mtext').value.trim();
+  const subject = 'December guide: message from ' + (n || 'a member');
+  const body = 'Hi Kimmy,\n\n' + (m ? m + '\n\n' : '') + (n || '');
   window.location.href = 'mailto:hello.riverhousestudio@gmail.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
 });
 }
