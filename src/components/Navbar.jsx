@@ -59,6 +59,12 @@ export default function Navbar() {
             </Link>
           ))}
           <a
+            href="/december"
+            className="text-sm font-medium tracking-wide uppercase transition-colors duration-200 text-brown-100 hover:text-brown-50"
+          >
+            Members
+          </a>
+          <a
             href={BOOKING_URL}
             target="_blank"
             rel="noopener noreferrer"
@@ -118,6 +124,12 @@ export default function Navbar() {
                 {label}
               </Link>
             ))}
+            <a
+              href="/december"
+              className="text-sm font-medium tracking-wide uppercase text-brown-100"
+            >
+              Members
+            </a>
             <a
               href={BOOKING_URL}
               target="_blank"
