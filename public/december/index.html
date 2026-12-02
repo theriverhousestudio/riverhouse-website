@@ -137,6 +137,22 @@ nav.scroll a:hover{color:var(--ink);background:var(--card)}
 .qact{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .pnote{flex-basis:100%;color:var(--rose);font-size:16px}
 .day.today{border-color:var(--rose)}
+
+.jan{background:var(--wine)}
+.jan .lead{font-size:20px;margin-bottom:22px}
+.steps{list-style:none;padding:0;margin:0 0 36px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.steps li{display:flex;gap:14px;background:rgba(26,17,13,.45);border:1px solid var(--line);border-radius:8px;padding:20px}
+.steps .n{flex:none;width:34px;height:34px;border-radius:50%;background:var(--cream);color:var(--brown);display:grid;place-items:center;font-family:var(--display);font-size:18px}
+.steps h3{font-family:var(--display);font-weight:400;font-size:24px;margin-bottom:4px}
+.steps p{font-size:16px;margin:0 0 12px;color:var(--soft)}
+.tth{font-family:var(--display);font-weight:400;font-size:clamp(26px,3vw,32px);margin:8px 0 8px}
+.tt{margin-bottom:32px;max-width:720px}
+.faq{max-width:720px;display:grid;gap:8px}
+.faq details{background:rgba(26,17,13,.45);border:1px solid var(--line);border-radius:8px}
+.faq summary{cursor:pointer;padding:14px 18px;min-height:48px;font-size:18px;list-style:none}
+.faq summary::-webkit-details-marker{display:none}
+.faq details p{padding:0 18px 16px;margin:0;color:var(--soft)}
+@media(max-width:800px){.steps{grid-template-columns:minmax(0,1fr)}}
 .note{margin-top:18px;font-size:16px;color:var(--soft)}
 
 .vids{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:26px}
@@ -227,7 +243,7 @@ footer img{width:64px;height:64px;display:block;margin:0 auto 12px}
 .dock{display:none}
 @media(max-width:899px){
   nav.scroll{display:none}
-  .dock{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:30;
+  .dock{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:30;
     background:rgba(36,23,15,.92);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:22px;padding:6px;box-shadow:0 10px 30px rgba(0,0,0,.45)}
   .dock a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:56px;border-radius:16px;text-decoration:none;font-size:14px;color:var(--soft)}
   .dock a svg{width:22px;height:22px}
@@ -288,7 +304,7 @@ window.__rhErr=[];window.addEventListener('error',function(e){try{window.__rhErr
 <section class="statement"><p class="cut">December.</p><p class="sub">Keep moving, just softer.</p></section>
 
 <nav class="scroll" aria-label="Sections">
-  <a href="#letter">A note from me</a><a href="#plan">Your plan</a><a href="#checkin">Sunday check-in</a>
+  <a href="#letter">A note from me</a><a href="#plan">Your plan</a><a href="#checkin">Sunday check-in</a><a href="#january">January</a>
 </nav>
 
 <section class="band" id="letter">
@@ -360,17 +376,44 @@ window.__rhErr=[];window.addEventListener('error',function(e){try{window.__rhErr
 </section>
 
 
+<section class="band jan" id="january">
+  <div class="wrap">
+    <h2>January: Awaken.</h2>
+    <p class="lead">We're back on <b>Tuesday 5 January</b>, and your first class is on me.</p>
+    <ol class="steps">
+      <li><span class="n">1</span><div><h3>Secure your spot</h3><p>Take the free January pass, then book the class you'd like to come back to.</p><a class="btn" href="https://time2book.me/theriverhousestudio/plans/1043">Secure my spot</a></div></li>
+      <li><span class="n">2</span><div><h3>Choose how you'd like to carry on</h3><p>A rolling monthly membership, or a pack of 4, 8 or 10 classes. Founding members keep their founders' price.</p><a class="btn ghost" href="https://time2book.me/theriverhousestudio">See the options</a></div></li>
+      <li><span class="n">3</span><div><h3>Nothing to pay until 5 January</h3><p>Memberships then come out on the 5th of each month.</p></div></li>
+    </ol>
+    <h3 class="tth">Every week in January</h3>
+    <div class="tt">
+      <div class="slot"><div class="d">Tuesday</div><div>Pilates Root<span>with Kimmy · 7pm</span></div></div>
+      <div class="slot"><div class="d">Thursday</div><div>Pilates Rise<span>with Natalie · 7pm</span></div></div>
+      <div class="slot"><div class="d">Sunday</div><div>Full Body Flow<span>with Kimmy · 9:30am</span></div></div>
+      <div class="slot"><div class="d">Thu 28 Jan</div><div>Yoga<span>with Salima, after Rise · included in memberships</span></div></div>
+      <div class="slot"><div class="d">Mon 19 Jan</div><div>Pilates Pump taster<span>a weights session, just for members</span></div></div>
+    </div>
+    <h3 class="tth">Quick answers</h3>
+    <div class="faq">
+      <details><summary>Do I need to pay anything now?</summary><p>No. Securing your spot is free, and nothing is taken until 5 January.</p></details>
+      <details><summary>What happens to my leftover passes?</summary><p>They roll into the new year. Or swap two passes for a 1-1 with me.</p></details>
+      <details><summary>Membership or pack?</summary><p>Membership suits you if you'd like a steady routine, paid monthly on the 5th. A pack suits you if your weeks vary: 4, 8 or 10 classes to use within 10 weeks.</p></details>
+      <details><summary>Can a friend come?</summary><p>Yes. New faces can start with 2 classes for £33.</p></details>
+    </div>
+  </div>
+</section>
 <nav class="dock" aria-label="Quick menu">
   <a href="#letter" data-s="letter"><svg><use href="#i-chat"/></svg>Note</a>
   <a href="#plan" data-s="plan"><svg><use href="#i-cal"/></svg>Your plan</a>
   <a href="#checkin" data-s="checkin"><svg><use href="#i-leaf"/></svg>Check-in</a>
+  <a href="#january" data-s="january"><svg><use href="#i-move"/></svg>January</a>
 </nav>
 </main>
 
 <footer>
   <img class="logo" src="logo.png" alt="The River House Studio">
   The River House Studio · Barking Riverside · Move with intention<br>
-  Back in the studio Tuesday 5 January · <a href="https://time2book.me/theriverhousestudio">Reserve your spot</a><br>This guide is for River House members. Please don't share the password.
+  This guide is for River House members. Please don't share the password.
 </footer>
 
 <script>
@@ -565,7 +608,7 @@ week.addEventListener('keydown', e => {const d = e.target.closest('.day'); if (d
 
 const dockLinks=[...document.querySelectorAll('.dock a')];
 if('IntersectionObserver' in window){const dockObs=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){const s=e.target.id==='videos'?'plan':e.target.id;dockLinks.forEach(a=>a.classList.toggle('on',a.dataset.s===s))}})},{rootMargin:'-45% 0px -50% 0px'});
-['letter','plan','videos','checkin'].forEach(id=>{const el=document.getElementById(id);if(el)dockObs.observe(el)});}
+['letter','plan','videos','checkin','january'].forEach(id=>{const el=document.getElementById(id);if(el)dockObs.observe(el)});}
 render();
 
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
