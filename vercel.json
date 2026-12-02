@@ -1,9 +1,30 @@
 {
   "redirects": [
-    { "source": "/december", "destination": "/december/", "permanent": false }
+    {
+      "source": "/december",
+      "destination": "/december/",
+      "permanent": false
+    }
   ],
   "rewrites": [
-    { "source": "/december/", "destination": "/december/index.html" },
-    { "source": "/(.*)", "destination": "/index.html" }
+    {
+      "source": "/december/",
+      "destination": "/december/index.html"
+    },
+    {
+      "source": "/(.*)",
+      "destination": "/index.html"
+    }
+  ],
+  "headers": [
+    {
+      "source": "/december/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=0, must-revalidate"
+        }
+      ]
+    }
   ]
 }
