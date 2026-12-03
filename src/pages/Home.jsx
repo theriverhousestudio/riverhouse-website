@@ -6,7 +6,7 @@ import { BOOKING_URL, FIRST_CLASS_DEAL_URL } from '../lib/booking'
 
 const instructors = [
   { name: 'Kimmy', role: 'Pilates Instructor', bio: 'Leads Pilates Root and Pilates Rise, building strength from the ground up.' },
-  { name: 'Natalie', role: 'STOTT-Trained Pilates Instructor', bio: 'Teaches Pilates Rise on Thursdays, with a focus on precise, controlled movement.' },
+  { name: 'Nathalie', role: 'STOTT-Trained Pilates Instructor', bio: 'Teaches Pilates Rise on Thursdays, with a focus on precise, controlled movement.' },
   { name: 'Shadeyah', role: 'Restorative Yoga Instructor', bio: 'Guides our Restorative Yoga sessions, creating space to slow down and reset.' },
   { name: 'Salima', role: 'Hatha Yoga Instructor', bio: 'Teaches Hatha Yoga, focused on steady, grounding practice.' },
 ]
