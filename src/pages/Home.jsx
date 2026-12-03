@@ -232,7 +232,7 @@ export default function Home() {
           <p className="text-brown-50/70 text-sm font-medium uppercase tracking-[0.2em] mb-3">Ready to Join</p>
           <h2 className="font-sans text-4xl md:text-5xl text-brown-50 font-semibold mb-6">Begin Your Journey Today</h2>
           <p className="text-brown-50/80 max-w-lg mx-auto mb-10 leading-relaxed">
-            Start with 2 classes for £33. Step into the studio and feel the difference.
+            Start with 2 classes for £30. Step into the studio and feel the difference.
           </p>
           <a
             href={FIRST_CLASS_DEAL_URL}
