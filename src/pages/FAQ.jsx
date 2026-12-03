@@ -13,7 +13,7 @@ const faqs = [
   },
   {
     q: 'Do you offer a deal for first-timers?',
-    a: 'Yes — new to River House? Start with 2 classes for £30 through Time2Book.',
+    a: 'Yes. New to River House? Start with 2 classes for £30. If you join the membership within 14 days, we take the £30 off your first month.',
   },
   {
     q: 'What levels are the classes?',
