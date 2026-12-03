@@ -187,6 +187,15 @@ nav.scroll a:hover{color:var(--ink);background:var(--card)}
 .ptab td em{font-style:normal;color:var(--soft);font-size:14px}
 .ptab td.na{color:var(--soft)}
 @media(max-width:600px){.ptab{font-size:16px}.ptab th,.ptab td{padding:10px 6px}}
+
+.jl .prices{margin:6px 0 26px;max-width:none}
+.jl .prices h3{font-size:28px;margin-bottom:4px}
+.ptab th small{display:block;color:var(--soft);font-size:14.5px;margin-top:2px}
+.ptab td{width:1%}
+.fnote{margin:10px 0 0}
+.jl .prices .btn{margin-top:16px}
+.secure{padding:22px 0 26px;border-top:1px solid var(--line);margin-top:8px}
+.secure .jnote{margin:12px 0 0}
 .note{margin-top:18px;font-size:16px;color:var(--soft)}
 
 .vids{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:26px}
@@ -414,11 +423,20 @@ window.__rhErr=[];window.addEventListener('error',function(e){try{window.__rhErr
     <div class="jl">
       <h2>January: Awaken.</h2>
       <p class="lead">Back Tuesday 5 January. Your first class is on me.</p>
-      <a class="btn" href="https://time2book.me/theriverhousestudio/plans/1043">Secure my spot</a>
-      <p class="jnote">Then pick a membership or class pack. Nothing is paid until 5 January. <a href="https://time2book.me/theriverhousestudio">See the options</a></p>
+      <div class="prices">
+        <h3>Your options</h3>
+        <table class="ptab"><tbody><tr><th scope="row">Drop-in<small>Come when life allows</small></th><td>£22<span>£22 a class</span></td></tr><tr><th scope="row">4-class pack<small>Ease back in, your pace</small></th><td>£64<span>£16 a class</span></td></tr><tr><th scope="row">6-class pack<small>Find your rhythm</small></th><td>£93<span>£15.50 a class</span></td></tr><tr><th scope="row">12-class pack<small>Commit to yourself</small></th><td>£180<span>£15 a class</span></td></tr><tr><th scope="row">Membership, 1 a week<small>A steady weekly anchor</small></th><td>£64<em>/month</em><span>about £16 a class</span></td></tr><tr><th scope="row">Membership, 2 a week<small>Set a goal, go for it</small></th><td>£112<em>/month</em><span>about £14 a class</span></td></tr></tbody></table>
+        <p class="fnote">Founding member? Your price is locked in.</p>
+        <p class="fnote">Memberships: 3 months to start, then rolling monthly.</p>
+        <a class="btn ghost" href="options.html">See the options in full</a>
+      </div>
+      <div class="secure">
+        <a class="btn" href="https://time2book.me/theriverhousestudio/plans/1043">Secure my spot</a>
+        <p class="jnote">Take your free first class now, then pick your option. Nothing is paid until 5 January.</p>
+      </div>
       <div class="faq">
         <details><summary>Do I pay anything now?</summary><p>No. Securing your spot is free, and nothing is taken until 5 January.</p></details>
-        <details><summary>Membership or pack?</summary><p>Membership if you'd like a steady routine, paid on the 5th each month. A class pack if your weeks vary.</p></details>
+        <details><summary>Membership or pack?</summary><p>Membership if you'd like a steady routine: 3 months to start, then rolling monthly, paid on the 5th. A class pack if your weeks vary.</p></details>
         <details><summary>My leftover passes?</summary><p>They roll into the new year.</p></details>
       </div>
     </div>
@@ -435,14 +453,7 @@ window.__rhErr=[];window.addEventListener('error',function(e){try{window.__rhErr
       </div>
     </div>
 
-    <div class="prices">
-      <h3>Prices</h3>
-      <table class="ptab">
-        <thead><tr><th scope="col"></th><th scope="col">Price</th><th scope="col">Per class</th></tr></thead>
-        <tbody><tr><th scope="row">Drop-in</th><td>£22</td><td class="pc">£22</td></tr><tr><th scope="row">4-class pack</th><td>£64</td><td class="pc">£16</td></tr><tr><th scope="row">6-class pack</th><td>£93</td><td class="pc">£15.50</td></tr><tr><th scope="row">12-class pack</th><td>£180</td><td class="pc">£15</td></tr><tr><th scope="row">Membership<small>1 class a week</small></th><td>£64<em>/month</em></td><td class="pc">~£16</td></tr><tr><th scope="row">Membership<small>2 classes a week</small></th><td>£112<em>/month</em></td><td class="pc">~£14</td></tr></tbody>
-      </table>
-      <p class="fnote">Founding member? Your founders’ price stays locked in, and it’s waiting for you in Time2book.</p>
-    </div>
+    
   </div>
 </section>
 
