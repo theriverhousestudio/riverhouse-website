@@ -311,6 +311,21 @@ footer img{width:64px;height:64px;display:block;margin:0 auto 12px}
 .op{font-family:var(--display);font-size:34px;margin:0 0 10px;line-height:1.1}
 .op span{display:block;font-family:var(--brand);font-size:15px;color:var(--soft)}
 .ob p:last-child{margin:0;color:var(--ink);font-size:17px}
+
+.lockin{font-size:17px;color:var(--rose);margin:14px 0 0}
+.oc{font:inherit;color:inherit;text-align:left;cursor:pointer;padding:0;transition:border-color .2s,transform .2s}
+.oc:hover,.oc:focus-visible{border-color:var(--rose);transform:translateY(-2px);outline:none}
+.od{margin:0 0 14px;font-size:17px}
+.pick{color:var(--rose);font-size:16px}
+.mwrap{position:fixed;inset:0;z-index:70;background:rgba(10,6,4,.7);display:grid;place-items:center;padding:20px}
+.mwrap[hidden]{display:none}
+.mbox{width:min(440px,100%);background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:24px;display:flex;flex-direction:column;gap:8px}
+.mbox h2{font-size:30px;margin:0 0 8px}
+.mbox label{color:var(--soft);font-size:16px}
+.mbox input{width:100%;font:inherit;font-size:16px;color:var(--ink);background:rgba(26,17,13,.6);border:1px solid var(--line);border-radius:6px;padding:12px 14px;min-height:48px}
+.mact{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}
+.msmall{color:var(--soft);font-size:14.5px;margin:6px 0 0}
+@media (prefers-reduced-motion:reduce){.oc{transition:none}.oc:hover{transform:none}}
 .ofoot{text-align:center}
 .ofoot .btns{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:18px}
 @media(max-width:900px){.og{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -322,8 +337,9 @@ footer img{width:64px;height:64px;display:block;margin:0 auto 12px}
 <section class="ohero">
   <div class="wrap">
     <a class="back" href="./#january">← Back to the guide</a>
-    <h1>Your January options.</h1>
-    <p>Every option gets you the same warm room, small classes and familiar faces. Pick the one that fits the January you want.</p>
+    <h1>Your membership options.</h1>
+    <p>Every option gets you the same warm room, small classes and familiar faces. Pick the one that fits the start of 2027 you want.</p>
+    <p class="lockin">Choose your package and you’re locked in. Tap the one you want and I’ll take it from there.</p>
     <div class="terms">
       <div><b>Free first class</b>Secure your spot now. Your first class back is on me.</div>
       <div><b>Nothing until 5 Jan</b>No payments are taken before Tuesday 5 January.</div>
@@ -332,70 +348,102 @@ footer img{width:64px;height:64px;display:block;margin:0 auto 12px}
   </div>
 </section>
 <section class="band" style="padding-top:20px">
-  <div class="wrap"><div class="og"><article class="oc">
+  <div class="wrap"><div class="og"><button type="button" class="oc" data-pkg="Drop-in">
   <figure><img src="plank2.jpg" alt="" loading="lazy"></figure>
   <div class="ob">
     <p class="ot">Come when life allows</p>
     <h2>Drop-in</h2>
     <p class="op">£22<span>a single class</span></p>
-    <p>For the weeks that are full. No commitment, no pressure. Book a class whenever you can make it and simply turn up.</p>
+    <p class="od">For the weeks that are full. No commitment, no pressure. Book a class whenever you can make it and simply turn up.</p>
+    <span class="pick">Choose this →</span>
   </div>
-</article><article class="oc">
-  <figure><img src="bridge.jpg" alt="" loading="lazy"></figure>
-  <div class="ob">
-    <p class="ot">Ease back in, at your pace</p>
-    <h2>4-class pack</h2>
-    <p class="op">£64<span>£16 a class</span></p>
-    <p>A gentle way into the new year. Four classes to use as it suits you, perfect if you’re finding your feet again after the break.</p>
-  </div>
-</article><article class="oc">
-  <figure><img src="legs.jpg" alt="" loading="lazy"></figure>
-  <div class="ob">
-    <p class="ot">Find your rhythm</p>
-    <h2>6-class pack</h2>
-    <p class="op">£93<span>£15.50 a class</span></p>
-    <p>Enough classes to start feeling the difference. Come regularly through January and let the habit settle in.</p>
-  </div>
-</article><article class="oc">
-  <figure><img src="class.jpg" alt="" loading="lazy"></figure>
-  <div class="ob">
-    <p class="ot">Commit to yourself</p>
-    <h2>12-class pack</h2>
-    <p class="op">£180<span>£15 a class</span></p>
-    <p>For when you’re ready to make this yours. Plenty of classes to build real strength and make River House part of your week.</p>
-  </div>
-</article><article class="oc">
+</button><button type="button" class="oc" data-pkg="Membership, 1 class a week">
   <figure><img src="kimmy.jpg" alt="" loading="lazy"></figure>
   <div class="ob">
     <p class="ot">A steady weekly anchor</p>
     <h2>Membership, 1 class a week</h2>
     <p class="op">£64<span>per month · about £16 a class</span></p>
-    <p>One class, every week. A routine you can count on, the same faces, and something that’s just for you. Includes the end-of-month yoga.</p>
+    <p class="od">One class, every week. A routine you can count on, the same faces, and something that’s just for you. Includes the end-of-month yoga.</p>
+    <span class="pick">Choose this →</span>
   </div>
-</article><article class="oc">
+</button><button type="button" class="oc" data-pkg="Membership, 2 classes a week">
   <figure><img src="glow.jpg" alt="" loading="lazy"></figure>
   <div class="ob">
     <p class="ot">Set a goal and go for it</p>
     <h2>Membership, 2 classes a week</h2>
     <p class="op">£112<span>per month · about £14 a class</span></p>
-    <p>Twice a week, every week. For the January you’ve been planning: show up for yourself and feel your strength build. Includes the end-of-month yoga.</p>
+    <p class="od">Twice a week, every week. Show up for yourself and feel your strength build. Includes the end-of-month yoga.</p>
+    <span class="pick">Choose this →</span>
   </div>
-</article></div>
+</button><button type="button" class="oc" data-pkg="4-class pack">
+  <figure><img src="bridge.jpg" alt="" loading="lazy"></figure>
+  <div class="ob">
+    <p class="ot">Ease back in, at your pace</p>
+    <h2>4-class pack</h2>
+    <p class="op">£64<span>£16 a class</span></p>
+    <p class="od">A gentle way into the new year. Four classes to use as it suits you, perfect if you’re finding your feet again after the break.</p>
+    <span class="pick">Choose this →</span>
+  </div>
+</button><button type="button" class="oc" data-pkg="6-class pack">
+  <figure><img src="legs.jpg" alt="" loading="lazy"></figure>
+  <div class="ob">
+    <p class="ot">Find your rhythm</p>
+    <h2>6-class pack</h2>
+    <p class="op">£93<span>£15.50 a class</span></p>
+    <p class="od">Enough classes to start feeling the difference. Come regularly and let the habit settle in.</p>
+    <span class="pick">Choose this →</span>
+  </div>
+</button><button type="button" class="oc" data-pkg="12-class pack">
+  <figure><img src="class.jpg" alt="" loading="lazy"></figure>
+  <div class="ob">
+    <p class="ot">Commit to yourself</p>
+    <h2>12-class pack</h2>
+    <p class="op">£180<span>£15 a class</span></p>
+    <p class="od">For when you’re ready to make this yours. Plenty of classes to build real strength and make River House part of your week.</p>
+    <span class="pick">Choose this →</span>
+  </div>
+</button></div>
   <p class="fnote" style="margin-top:18px">Founding member? Your price is locked in.</p></div>
 </section>
 <section class="band alt ofoot">
   <div class="wrap">
     <h2>Ready when you are.</h2>
-    <p style="margin:0 auto">Secure your free first class, then choose your option in Time2book.</p>
-    <div class="btns">
-      <a class="btn" href="https://time2book.me/theriverhousestudio/plans/1043">Secure my spot</a>
-      <a class="btn ghost" href="https://time2book.me/theriverhousestudio">Choose my option</a>
-    </div>
+    <p style="margin:0 auto">Your first class back is on me.</p>
+    <div class="btns"><a class="btn" href="https://time2book.me/theriverhousestudio/plans/1043">Secure your free class</a></div>
   </div>
 </section>
 <footer>
   <img class="logo" src="logo.png" alt="The River House Studio">
   The River House Studio · Barking Riverside · Move with intention
 </footer>
+
+<div class="mwrap" id="mwrap" hidden>
+  <form class="mbox" id="pform">
+    <p class="ot">You've chosen</p>
+    <h2 id="pname"></h2>
+    <label for="pn">Your name</label>
+    <input id="pn" type="text" autocomplete="name" required>
+    <div class="mact"><button class="btn" type="submit">Send to Kimmy</button><button class="btn ghost" type="button" id="pcancel">Not yet</button></div>
+    <p class="msmall">This opens your email with the message ready. Just press send.</p>
+  </form>
+</div>
+<script>
+{
+let pkg='';
+const w=document.getElementById('mwrap'), pn=document.getElementById('pn');
+try{pn.value=localStorage.getItem('rh-name')||''}catch(e){}
+document.querySelectorAll('.oc').forEach(c=>c.addEventListener('click',()=>{pkg=c.dataset.pkg;document.getElementById('pname').textContent=pkg;w.hidden=false;pn.focus()}));
+document.getElementById('pcancel').addEventListener('click',()=>{w.hidden=true});
+w.addEventListener('click',e=>{if(e.target===w)w.hidden=true});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')w.hidden=true});
+document.getElementById('pform').addEventListener('submit',e=>{
+  e.preventDefault();const n=pn.value.trim();try{localStorage.setItem('rh-name',n)}catch(x){}
+  const subject='January package: '+pkg+' ('+n+')';
+  const body='Hi Kimmy,\n\nI would like to start with the '+pkg+'.\n\n'+n;
+  location.href='mailto:hello.riverhousestudio@gmail.com?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body);
+  w.hidden=true;
+});
+}
+</script>
 </body>
 </html>
