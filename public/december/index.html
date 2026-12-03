@@ -172,6 +172,21 @@ nav.scroll a:hover{color:var(--ink);background:var(--card)}
 .jcard .tt2 .r:last-child{border-bottom:0}
 .jcard .jextra{margin:6px 0 14px}
 @media(max-width:900px){.jgrid{grid-template-columns:minmax(0,1fr)}.jr{order:2}}
+
+.prices{grid-column:1/-1;margin-top:8px;max-width:680px;order:3}
+.fnote{color:var(--soft);font-size:15.5px;margin:12px 0 0}
+.ptab td.pc{color:var(--soft)}
+.prices h3{font-family:var(--display);font-weight:400;font-size:clamp(26px,3vw,32px);margin-bottom:10px}
+.ptab{width:100%;border-collapse:collapse;font-size:17px}
+.ptab th,.ptab td{padding:12px 10px;border-bottom:1px solid var(--line);text-align:right;vertical-align:top}
+.ptab th[scope=row],.ptab thead th:first-child{text-align:left;font-weight:400;padding-left:0}
+.ptab thead th{font-weight:400;color:var(--soft);font-size:15px}
+.ptab small{display:block;color:var(--soft);font-size:14px}
+.ptab td{white-space:nowrap}
+.ptab td span{display:block;color:var(--soft);font-size:13.5px}
+.ptab td em{font-style:normal;color:var(--soft);font-size:14px}
+.ptab td.na{color:var(--soft)}
+@media(max-width:600px){.ptab{font-size:16px}.ptab th,.ptab td{padding:10px 6px}}
 .note{margin-top:18px;font-size:16px;color:var(--soft)}
 
 .vids{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:26px}
@@ -403,7 +418,7 @@ window.__rhErr=[];window.addEventListener('error',function(e){try{window.__rhErr
       <p class="jnote">Then pick a membership or class pack. Nothing is paid until 5 January. <a href="https://time2book.me/theriverhousestudio">See the options</a></p>
       <div class="faq">
         <details><summary>Do I pay anything now?</summary><p>No. Securing your spot is free, and nothing is taken until 5 January.</p></details>
-        <details><summary>Membership or pack?</summary><p>Membership if you'd like a steady routine, paid on the 5th each month. A pack of 4, 8 or 10 classes if your weeks vary, used within 10 weeks.</p></details>
+        <details><summary>Membership or pack?</summary><p>Membership if you'd like a steady routine, paid on the 5th each month. A class pack if your weeks vary.</p></details>
         <details><summary>My leftover passes?</summary><p>They roll into the new year.</p></details>
       </div>
     </div>
@@ -418,6 +433,15 @@ window.__rhErr=[];window.addEventListener('error',function(e){try{window.__rhErr
         </div>
         <p class="jextra">Also: Pilates Pump taster, Mon 19 Jan, 7pm · Yoga with Salima after Rise, Thu 28 Jan</p>
       </div>
+    </div>
+
+    <div class="prices">
+      <h3>Prices</h3>
+      <table class="ptab">
+        <thead><tr><th scope="col"></th><th scope="col">Price</th><th scope="col">Per class</th></tr></thead>
+        <tbody><tr><th scope="row">Drop-in</th><td>£22</td><td class="pc">£22</td></tr><tr><th scope="row">2-class starter pack<small>new clients only</small></th><td>£30</td><td class="pc">£15</td></tr><tr><th scope="row">4-class pack</th><td>£64</td><td class="pc">£16</td></tr><tr><th scope="row">6-class pack</th><td>£93</td><td class="pc">£15.50</td></tr><tr><th scope="row">12-class pack</th><td>£180</td><td class="pc">£15</td></tr><tr><th scope="row">Membership<small>1 class a week</small></th><td>£64<em>/month</em></td><td class="pc">~£16</td></tr><tr><th scope="row">Membership<small>2 classes a week</small></th><td>£112<em>/month</em></td><td class="pc">~£14</td></tr></tbody>
+      </table>
+      <p class="fnote">Founding member? Your founders’ price stays locked in, and it’s waiting for you in Time2book.</p>
     </div>
   </div>
 </section>
