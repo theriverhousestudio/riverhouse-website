@@ -301,7 +301,8 @@ footer img{width:64px;height:64px;display:block;margin:0 auto 12px}
 .terms{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:26px 0 8px}
 .terms div{background:rgba(239,228,214,.06);border:1px solid var(--line);border-radius:8px;padding:16px 18px;font-size:16px}
 .terms b{display:block;font-family:var(--display);font-weight:400;font-size:22px;margin-bottom:2px}
-.og{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.og{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px}
+.og .oc{grid-column:span 2}.og .oc.wide{grid-column:span 3}
 .oc{background:var(--card);border:1px solid var(--line);border-radius:8px;overflow:hidden;display:flex;flex-direction:column}
 .oc figure{margin:0;aspect-ratio:4/3;overflow:hidden}
 .oc img[src="seated.jpg"]{object-position:center 30%}.oc img[src="legraise.jpg"]{object-position:center 45%}.oc img[src="childpose.jpg"]{object-position:center 55%}
@@ -329,8 +330,8 @@ footer img{width:64px;height:64px;display:block;margin:0 auto 12px}
 @media (prefers-reduced-motion:reduce){.oc{transition:none}.oc:hover{transform:none}}
 .ofoot{text-align:center}
 .ofoot .btns{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:18px}
-@media(max-width:900px){.og{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:600px){.og,.terms{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:900px){.og{grid-template-columns:repeat(2,minmax(0,1fr))}.og .oc,.og .oc.wide{grid-column:auto}.og .oc:last-child{grid-column:1/-1}}
+@media(max-width:600px){.og,.terms{grid-template-columns:minmax(0,1fr)}.og .oc:last-child{grid-column:auto}}
 </style>
 <script>try{if(localStorage.getItem('rh-open')!=='1'&&sessionStorage.getItem('rh-open')!=='1')location.replace('./')}catch(e){}</script>
 </head>
@@ -340,6 +341,7 @@ footer img{width:64px;height:64px;display:block;margin:0 auto 12px}
     <a class="back" href="./#january">← Back to the guide</a>
     <h1>Your membership options.</h1>
     <p class="lockin">Tap a package to lock it in.</p>
+    <p class="fnote" style="margin-top:8px"><b>Founding member?</b> Your price is secured. You won&rsquo;t pay the prices below.</p>
     <div class="terms">
       <div><b>First class free</b>It's on me.</div>
       <div><b>Nothing until 5 Jan</b>No payments before then.</div>
@@ -348,16 +350,7 @@ footer img{width:64px;height:64px;display:block;margin:0 auto 12px}
   </div>
 </section>
 <section class="band" style="padding-top:20px">
-  <div class="wrap"><div class="og"><button type="button" class="oc" data-pkg="Drop-in">
-  <figure><img src="seated.jpg" alt="" loading="lazy"></figure>
-  <div class="ob">
-    <p class="ot">Come when life allows</p>
-    <h2>Drop-in</h2>
-    <p class="op">£22<span>a single class</span></p>
-    <p class="od">For the weeks that are full. No commitment, no pressure. Book a class whenever you can make it and simply turn up.</p>
-    <span class="pick">Choose this →</span>
-  </div>
-</button><button type="button" class="oc" data-pkg="4-class pack">
+  <div class="wrap"><div class="og"><button type="button" class="oc" data-pkg="4-class pack">
   <figure><img src="group.jpg" alt="" loading="lazy"></figure>
   <div class="ob">
     <p class="ot">Ease back in, at your pace</p>
@@ -384,7 +377,7 @@ footer img{width:64px;height:64px;display:block;margin:0 auto 12px}
     <p class="od">For when you’re ready to make this yours. Plenty of classes to build real strength and make River House part of your week.</p>
     <span class="pick">Choose this →</span>
   </div>
-</button><button type="button" class="oc" data-pkg="Membership">
+</button><button type="button" class="oc wide" data-pkg="Membership">
   <figure><img src="legraise.jpg" alt="" loading="lazy"></figure>
   <div class="ob">
     <p class="ot">Make it part of your life</p>
@@ -393,8 +386,17 @@ footer img{width:64px;height:64px;display:block;margin:0 auto 12px}
     <p class="od">Come as often as you like. Every class, every week, including the end-of-month yoga. The more you show up, the more it gives back.</p>
     <span class="pick">Choose this →</span>
   </div>
+</button><button type="button" class="oc wide" data-pkg="Drop-in">
+  <figure><img src="seated.jpg" alt="" loading="lazy"></figure>
+  <div class="ob">
+    <p class="ot">Come when life allows</p>
+    <h2>Drop-in</h2>
+    <p class="op">£22<span>a single class</span></p>
+    <p class="od">For the weeks that are full. No commitment, no pressure. Book a class whenever you can make it and simply turn up.</p>
+    <span class="pick">Choose this →</span>
+  </div>
 </button></div>
-  <p class="fnote" style="margin-top:18px">Want to add extra classes? Message Kimmy.<br>Founding member? Your price is locked in.</p></div>
+  <p class="fnote" style="margin-top:18px">Want to add extra classes? Message Kimmy.</p></div>
 </section>
 <section class="band alt ofoot">
   <div class="wrap">
