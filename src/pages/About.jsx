@@ -89,7 +89,7 @@ export default function About() {
           <AnimatedSection delay={0.15}>
             <div className="text-brown-100 text-lg leading-relaxed text-center space-y-4">
               <p>The River House is a place for you to come to, come back to, and feel at home.</p>
-              <p>I&apos;m someone who creates from a place of heart posture. Everything I&apos;ve built started with me wanting something for myself, and wellness became that thing. I literally live, eat and breathe it. So to be able to give that to somebody else and share it with them? Honestly, it feels like purpose.</p>
+              <p>I&apos;m someone who creates from a place of purpose. Everything I&apos;ve built started with me wanting something for myself, and wellness became that thing. I literally live, eat and breathe it. So to be able to give that to somebody else and share it with them? Honestly, that's what it's all about.</p>
               <p>When I found Barking Riverside, something in me recognised it straight away. I&apos;m a water baby, so naturally I connect to the water whenever I&apos;m around it. River House: by the water, away from the noise, coming back to your self, your home.</p>
               <p>We opened our doors in summer 2026 as the first Pilates and yoga studio in Barking Riverside, and I&apos;m still honoured to say that. What we&apos;ve created since is so much more than classes. It&apos;s a village. Same faces, new faces, people cheering each other on and holding space for one another.</p>
               <p>So to every single person who has walked through our doors, whether it was once or it&apos;s every week: thank you. Truly. You are River House.</p>
