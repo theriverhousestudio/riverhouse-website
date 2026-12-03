@@ -163,6 +163,15 @@ nav.scroll a:hover{color:var(--ink);background:var(--card)}
 .tt2 b{font-weight:400;font-family:var(--display);font-size:22px}
 .tt2 i{font-style:normal;color:var(--soft);white-space:nowrap}
 .jextra{color:var(--soft);font-size:15.5px;margin:12px 0 34px}
+
+.jgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:start}
+.jl .lead{font-size:20px;margin:0 0 18px}
+.jph{margin:0 0 14px;aspect-ratio:16/9}
+.jcard{background:rgba(26,17,13,.45);border:1px solid var(--line);border-radius:8px;padding:20px 22px 6px}
+.jcard h3{font-family:var(--display);font-weight:400;font-size:26px;margin-bottom:6px}
+.jcard .tt2 .r:last-child{border-bottom:0}
+.jcard .jextra{margin:6px 0 14px}
+@media(max-width:900px){.jgrid{grid-template-columns:minmax(0,1fr)}.jr{order:2}}
 .note{margin-top:18px;font-size:16px;color:var(--soft)}
 
 .vids{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:26px}
@@ -232,7 +241,6 @@ nav.scroll a:hover{color:var(--ink);background:var(--card)}
 @media(max-width:700px){.mrow{grid-template-columns:minmax(0,1fr)}}
 .contact{margin-top:22px;font-size:16.5px}
 
-.jan{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,5vw,64px);align-items:center}
 .sched{display:grid;margin-top:8px}
 .slot{display:grid;grid-template-columns:120px minmax(0,1fr);gap:16px;padding:14px 0;border-bottom:1px solid var(--line)}
 .slot .d{font-weight:500;white-space:nowrap}
@@ -242,7 +250,7 @@ footer{padding:44px max(5vw,18px) 56px;text-align:center;color:var(--soft);font-
 footer img{width:64px;height:64px;display:block;margin:0 auto 12px}
 
 @media(max-width:900px){.kinds{grid-template-columns:repeat(2,minmax(0,1fr))}.vids,.offers{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:700px){.letter,.cols,.jan{grid-template-columns:minmax(0,1fr)}.photo{aspect-ratio:4/3}}
+@media(max-width:700px){.letter,.cols{grid-template-columns:minmax(0,1fr)}.photo{aspect-ratio:4/3}}
 @media(max-width:600px){.vids,.offers{grid-template-columns:minmax(0,1fr)}
   .kinds{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.kind{padding:16px}.kind h3{font-size:24px}.kind p{font-size:15px}.kind .dot{width:32px;height:32px;margin-bottom:10px}
   .topbar .r{display:none}
@@ -387,26 +395,33 @@ window.__rhErr=[];window.addEventListener('error',function(e){try{window.__rhErr
 
 
 <section class="band jan" id="january">
-  <div class="wrap jwrap">
-    <h2>January: Awaken.</h2>
-    <p class="lead">Back Tuesday 5 January. Your first class is on me.</p>
-    <a class="btn" href="https://time2book.me/theriverhousestudio/plans/1043">Secure my spot</a>
-    <p class="jnote">Then pick a membership or class pack. Nothing is paid until 5 January. <a href="https://time2book.me/theriverhousestudio">See the options</a></p>
-
-    <div class="tt2">
-      <div class="r"><b>Tue</b><span>Pilates Root · Kimmy</span><i>7pm</i></div>
-      <div class="r"><b>Thu</b><span>Pilates Rise · Natalie</span><i>7pm</i></div>
-      <div class="r"><b>Sun</b><span>Full Body Flow · Kimmy</span><i>9:30am</i></div>
+  <div class="wrap jgrid">
+    <div class="jl">
+      <h2>January: Awaken.</h2>
+      <p class="lead">Back Tuesday 5 January. Your first class is on me.</p>
+      <a class="btn" href="https://time2book.me/theriverhousestudio/plans/1043">Secure my spot</a>
+      <p class="jnote">Then pick a membership or class pack. Nothing is paid until 5 January. <a href="https://time2book.me/theriverhousestudio">See the options</a></p>
+      <div class="faq">
+        <details><summary>Do I pay anything now?</summary><p>No. Securing your spot is free, and nothing is taken until 5 January.</p></details>
+        <details><summary>Membership or pack?</summary><p>Membership if you'd like a steady routine, paid on the 5th each month. A pack of 4, 8 or 10 classes if your weeks vary, used within 10 weeks.</p></details>
+        <details><summary>My leftover passes?</summary><p>They roll into the new year.</p></details>
+      </div>
     </div>
-    <p class="jextra">Also: Pilates Pump taster, Mon 19 Jan, 7pm · Yoga with Salima after Rise, Thu 28 Jan</p>
-
-    <div class="faq">
-      <details><summary>Do I pay anything now?</summary><p>No. Securing your spot is free, and nothing is taken until 5 January.</p></details>
-      <details><summary>Membership or pack?</summary><p>Membership if you'd like a steady routine, paid on the 5th each month. A pack of 4, 8 or 10 classes if your weeks vary, used within 10 weeks.</p></details>
-      <details><summary>My leftover passes?</summary><p>They roll into the new year.</p></details>
+    <div class="jr">
+      <figure class="photo jph"><img src="class.jpg" alt="A River House class on their mats with Pilates balls"></figure>
+      <div class="jcard">
+        <h3>Every week</h3>
+        <div class="tt2">
+          <div class="r"><b>Tue</b><span>Pilates Root · Kimmy</span><i>7pm</i></div>
+          <div class="r"><b>Thu</b><span>Pilates Rise · Natalie</span><i>7pm</i></div>
+          <div class="r"><b>Sun</b><span>Full Body Flow · Kimmy</span><i>9:30am</i></div>
+        </div>
+        <p class="jextra">Also: Pilates Pump taster, Mon 19 Jan, 7pm · Yoga with Salima after Rise, Thu 28 Jan</p>
+      </div>
     </div>
   </div>
 </section>
+
 
 <nav class="dock" aria-label="Quick menu">
   <a href="#letter" data-s="letter"><svg><use href="#i-chat"/></svg>Note</a>
