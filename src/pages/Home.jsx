@@ -37,10 +37,10 @@ const fadeUp = {
 }
 
 const defaultClasses = [
-  { name: 'Root', level: 'Pilates · Lower body', description: 'Grounding, lower-body Pilates with Kimmy. Glutes, legs and core, built slowly and with control.', time: 'Tuesdays · 7pm' },
-  { name: 'Rise', level: 'Pilates · Upper body', description: 'Upper-body and core Pilates with Natalie. Shoulders, arms and posture, so you leave standing taller.', time: 'Thursdays · 7pm' },
-  { name: 'Full Body Flow', level: 'Pilates · All levels', description: 'A full-body Sunday class with Kimmy. Strength, mobility and breath to set up your week.', time: 'Sundays · 9:30am' },
-  { name: 'Yoga with Salima', level: 'Yoga · Monthly', description: 'A slower, restorative yoga session to close the month. Included for members.', time: 'Last Thursday of the month, after Rise' },
+  { name: 'Root', level: 'Pilates · Lower body', description: 'Grounding, lower-body Pilates. Glutes, legs and core, built slowly and with control.', time: 'Tuesdays · 7pm' },
+  { name: 'Rise', level: 'Pilates · Upper body', description: 'Upper-body and core Pilates. Shoulders, arms and posture, so you leave standing taller.', time: 'Thursdays · 7pm' },
+  { name: 'Full Body Flow', level: 'Pilates · All levels', description: 'A full-body Sunday class. Strength, mobility and breath to set up your week.', time: 'Sundays · 9:30am' },
+  { name: 'Yoga Ritual', level: 'Yoga · Monthly', description: 'A slower, restorative yoga session to close the month. Included for members.', time: 'Last Thursday of the month, after Rise' },
 ]
 
 export default function Home() {
