@@ -89,12 +89,12 @@ export default function About() {
           <AnimatedSection delay={0.15}>
             <div className="text-brown-100 text-lg leading-relaxed text-center space-y-4">
               <p>The River House is a place for you to come to, come back to, and feel at home.</p>
-              <p>I create from the heart. Most of what I&apos;ve built started as something I wanted for myself, and wellness became exactly that. I live it, eat it and breathe it. Being able to share it with someone else feels like purpose.</p>
-              <p>When I found Barking Riverside, a new neighbourhood rising by the Thames, something in me recognised it straight away. I&apos;m a water baby, and I feel most like myself near the water. River House: by the water, away from the noise, coming back to yourself.</p>
-              <p>We opened in summer 2026 as the first Pilates and yoga studio in Barking Riverside. What has grown since is more than a timetable. It&apos;s familiar faces, people cheering each other on, and a room that feels a little lighter every time we fill it.</p>
-              <p>To every single person who has walked through our doors: thank you. Whether you came once or you come every week, you are part of what this place is.</p>
-              <p>To our founding members, who believed in River House from the very first class: you built this with me, and everything that comes next stands on that.</p>
-              <p>River House is built for community, by the community, on hope, and on faith that the best is still ahead. My wish is that you leave feeling lighter and collectively held.</p>
+              <p>I&apos;m someone who creates from a place of heart posture. Everything I&apos;ve built started with me wanting something for myself, and wellness became that thing. I literally live, eat and breathe it. So to be able to give that to somebody else and share it with them? Honestly, it feels like purpose.</p>
+              <p>When I found Barking Riverside, something in me recognised it straight away. I&apos;m a water baby, so naturally I connect to the water whenever I&apos;m around it. River House: by the water, away from the noise, coming back to your self, your home.</p>
+              <p>We opened our doors in summer 2026 as the first Pilates and yoga studio in Barking Riverside, and I&apos;m still honoured to say that. What we&apos;ve created since is so much more than classes. It&apos;s a village. Same faces, new faces, people cheering each other on and holding space for one another.</p>
+              <p>So to every single person who has walked through our doors, whether it was once or it&apos;s every week: thank you. Truly. You are River House.</p>
+              <p>And a big shout out to my founding members, the ones who have been with me from the very beginning. You believed in this before it was anything, and I&apos;ll never forget that.</p>
+              <p>I say all this to say, this was built for community, by the community, on hope, and on faith that the best is still ahead. My wish is that you leave feeling lighter and collectively held.</p>
               <p>You've got this x</p>
             </div>
           </AnimatedSection>
