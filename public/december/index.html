@@ -58,7 +58,7 @@ body.locked main,body.locked footer{display:none}
 
 .hero{min-height:min(100svh,860px);display:flex;flex-direction:column;padding:22px max(5vw,18px) clamp(40px,6vw,80px)}
 .topbar{display:flex;justify-content:space-between;align-items:center;gap:16px;font-size:16.5px}
-.topbar .l{display:flex;align-items:center;gap:10px}
+.topbar .l{display:flex;align-items:center;gap:10px;color:inherit;text-decoration:none}
 .topbar img{width:40px;height:40px}
 .topbar .r{display:flex;align-items:center;gap:12px}
 .topbar .r::before{content:"";width:40px;height:1px;background:var(--ink)}
@@ -337,7 +337,7 @@ window.__rhErr=[];window.addEventListener('error',function(e){try{window.__rhErr
 <main>
 <section class="hero" style="position:relative">
   <div class="film"><video src="glow.mp4" poster="glow.jpg" autoplay muted loop playsinline></video></div>
-  <div class="topbar over"><div class="l"><img class="logo" src="logo.png" alt="The River House Studio">The River House Studio</div><div class="r">December Guide</div></div>
+  <div class="topbar over"><a class="l" href="/" aria-label="Go to the River House Studio homepage"><img class="logo" src="logo.png" alt="">The River House Studio</a><div class="r">December Guide</div></div>
   <div class="mid over"><div>
     <h1><small>The River House guide to a</small>Slow &amp; Calm December.</h1>
     <p class="lede">The studio doors are closed for December, but you're not on your own. A gentle, week-by-week plan to keep you moving, stretching and feeling like yourself until we're back on Tuesday 5 January.</p>
