@@ -139,6 +139,7 @@ export default function Admin() {
   const [siteImages, setSiteImages] = useState([])
   const [checkins, setCheckins] = useState([])
   const [checkinWeek, setCheckinWeek] = useState('all')
+  const [opens, setOpens] = useState([])
   const [showForm, setShowForm] = useState(false)
   const [editingClass, setEditingClass] = useState(null)
 
@@ -160,6 +161,11 @@ export default function Admin() {
     setCheckins(data || [])
   }
 
+  const fetchOpens = async () => {
+    const { data } = await supabase.from('guide_opens').select('*').order('created_at', { ascending: false })
+    setOpens(data || [])
+  }
+
   const deleteCheckin = async (id) => {
     await supabase.from('checkins').delete().eq('id', id)
     fetchCheckins()
@@ -173,6 +179,7 @@ export default function Admin() {
   useEffect(() => {
     fetchClasses()
     fetchBookings()
+    fetchOpens()
     fetchSiteImages()
     fetchCheckins()
   }, [])
@@ -232,6 +239,14 @@ export default function Admin() {
               }`}
             >
               Check-ins ({checkins.length})
+            </button>
+            <button
+              onClick={() => setTab('opens')}
+              className={`px-6 py-3 rounded-full text-sm font-medium transition-colors ${
+                tab === 'opens' ? 'bg-brown-500 text-brown-50' : 'bg-brown-800 text-brown-200 hover:bg-brown-700'
+              }`}
+            >
+              Guide opens ({opens.length})
             </button>
             <button
               onClick={() => setTab('images')}
@@ -362,6 +377,34 @@ export default function Admin() {
                         <button onClick={() => deleteCheckin(c.id)} className="text-red-400 text-sm font-medium hover:underline">Delete</button>
                       </div>
                     </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
+
+          {/* Guide opens Tab */}
+          {tab === 'opens' && (
+            <div>
+              <div className="grid grid-cols-3 gap-4 mb-8">
+                {[
+                  ['Total', opens.length],
+                  ['On a phone', opens.filter((o) => o.device === 'phone').length],
+                  ['On a computer', opens.filter((o) => o.device === 'computer').length],
+                ].map(([label, n]) => (
+                  <div key={label} className="bg-brown-800 rounded-2xl p-6">
+                    <p className="text-brown-300 text-sm">{label}</p>
+                    <p className="text-brown-50 text-4xl font-semibold mt-1">{n}</p>
+                  </div>
+                ))}
+              </div>
+              <p className="text-brown-300 text-sm mb-4">Each phone or computer is counted once, the first time it opens the December guide.</p>
+              <div className="space-y-2">
+                {opens.length === 0 && <p className="text-brown-300">No opens recorded yet.</p>}
+                {opens.map((o) => (
+                  <div key={o.id} className="flex justify-between bg-brown-800 rounded-xl px-5 py-3 text-brown-100 text-sm">
+                    <span>{new Date(o.created_at).toLocaleString('en-GB', { weekday: 'short', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })}</span>
+                    <span className="text-brown-300">{o.device}</span>
                   </div>
                 ))}
               </div>
