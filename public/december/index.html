@@ -482,7 +482,8 @@ const store = {get(k){try{return localStorage.getItem(k)}catch(e){return null}},
 const ss = {get(k){try{return sessionStorage.getItem(k)}catch(e){return null}},set(k,v){try{sessionStorage.setItem(k,v)}catch(e){}}};
 const lock = document.getElementById('lock');
 const logOpen = () => { if (store.get('rh-logged') === '1') return; setTimeout(() => { try { fetch(SB + '/rest/v1/guide_opens', {method:'POST', headers:{'apikey':SBK,'Authorization':'Bearer '+SBK,'Content-Type':'application/json','Prefer':'return=minimal'}, body: JSON.stringify({device: /Mobi|Android|iPhone|iPad/i.test(navigator.userAgent) ? 'phone' : 'computer'})}).then(r => { if (r.ok) store.set('rh-logged','1') }).catch(() => {}) } catch (e) {} }, 0) };
-const unlock = () => {document.body.classList.remove('locked');lock.remove();logOpen()};
+const goHash = () => { const h = location.hash && document.getElementById(location.hash.slice(1)); if (h) setTimeout(() => h.scrollIntoView({block:'start'}), 120) };
+const unlock = () => {document.body.classList.remove('locked');lock.remove();logOpen();goHash()};
 const lockForm = document.getElementById('lockform');
 if (lockForm) lockForm.addEventListener('submit', e => {
   e.preventDefault();
