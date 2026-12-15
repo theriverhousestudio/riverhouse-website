@@ -491,6 +491,8 @@ if (lockForm) lockForm.addEventListener('submit', e => {
   if (v === PASSWORD) {ss.set('rh-open','1');store.set('rh-open','1');unlock()}
   else document.getElementById('err').textContent = "That's not quite it. Check your message from Kimmy.";
 });
+const qk = new URLSearchParams(location.search).get('k');
+if (qk && qk.trim().toLowerCase() === PASSWORD) { ss.set('rh-open','1'); store.set('rh-open','1'); try { history.replaceState(null, '', location.pathname + location.hash) } catch(e) {} }
 if (ss.get('rh-open') === '1' || store.get('rh-open') === '1') unlock();
 
 const YT = q => 'https://www.youtube.com/@MoveWithNicole/search?query=' + encodeURIComponent(q);
